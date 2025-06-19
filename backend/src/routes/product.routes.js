@@ -6,7 +6,7 @@ import {
   getPostById,
   deletePostById,
   updatePostById,
-} from "../controllers/post.controller.js";
+} from "../controllers/product.controller.js";
 
 const router = express.Router();
 const upload = multer({ dest: "uploads/" });

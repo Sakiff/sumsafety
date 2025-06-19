@@ -1,4 +1,4 @@
-import Post from "../models/Post.js";
+import Post from "../models/Product.js";
 import cloudinary from "../services/cloudinary.js";
 import fs from "fs";
 
