@@ -1,10 +1,10 @@
-import Post from "../models/Product.js";
+import Product from "../models/Product.js";
 import cloudinary from "../services/cloudinary.js";
 import fs from "fs";
 
-export const createPost = async (req, res) => {
+export const createProduct = async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description, category } = req.body;
     const file = req.file;
 
     if (!file) {
@@ -15,61 +15,62 @@ export const createPost = async (req, res) => {
     const result = await cloudinary.uploader.upload(file.path);
 
     // Məlumatı DB-yə yaz
-    const newPost = await Post.create({
+    const newProduct = await Product.create({
       title,
       description,
+      category,
       imageUrl: result.secure_url, // Cloudinary link
     });
 
     // Şəkil serverdən silinsin (müvəqqəti fayl)
     fs.unlinkSync(file.path);
 
-    res.status(201).json(newPost);
+    res.status(201).json(newProduct);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-export const getAllPosts = async (req, res) => {
+export const getAllProducts = async (req, res) => {
   try {
-    const posts = await Post.find().sort({ createdAt: -1 });
-    res.json(posts);
+    const products = await Product.find().sort({ createdAt: -1 });
+    res.json(products);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-export const getPostById = async (req, res) => {
+export const getProductById = async (req, res) => {
   try {
-    const post = await Post.findById(req.params.id);
-    if (!post) return res.status(404).json({ message: "Şəkil tapılmadı" });
-    res.json(post);
+    const product = await Product.findById(req.params.id);
+    if (!product) return res.status(404).json({ message: "Şəkil tapılmadı" });
+    res.json(product);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-export const deletePostById = async (req, res) => {
+export const deleteProductById = async (req, res) => {
   try {
-    const post = await Post.findByIdAndDelete(req.params.id);
-    if (!post) return res.status(404).json({ message: "Şəkil tapılmadı" });
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) return res.status(404).json({ message: "Şəkil tapılmadı" });
 
-    res.json({ message: "Şəkil silindi", deletedPost: post });
+    res.json({ message: "Şəkil silindi", deletedProduct: product });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-export const updatePostById = async (req, res) => {
+export const updateProductById = async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description, category } = req.body;
     const file = req.file;
 
-    const post = await Post.findById(req.params.id);
-    if (!post) return res.status(404).json({ message: "Post tapılmadı" });
+    const product = await Product.findById(req.params.id);
+    if (!product) return res.status(404).json({ message: "Product tapılmadı" });
 
     // Yeni şəkil yüklənibsə Cloudinary-ə göndər
-    let imageUrl = post.imageUrl;
+    let imageUrl = product.imageUrl;
     if (file) {
       const result = await cloudinary.uploader.upload(file.path);
       imageUrl = result.secure_url;
@@ -78,14 +79,34 @@ export const updatePostById = async (req, res) => {
       fs.unlinkSync(file.path);
     }
 
-    // Postu yenilə
-    post.title = title || post.title;
-    post.description = description || post.description;
-    post.imageUrl = imageUrl;
+    // Productu yenilə
+    product.title = title || product.title;
+    product.description = description || product.description;
+    product.category = category || product.category;
+    product.imageUrl = imageUrl;
 
-    const updatedPost = await post.save();
+    const updatedProduct = await product.save();
 
-    res.json(updatedPost);
+    res.json(updatedProduct);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export const getRandomProducts = async (req, res) => {
+  try {
+    const products = await Product.aggregate([{ $sample: { size: 3 } }]);
+    res.json(products);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export const getProductsByCategory = async (req, res) => {
+  try {
+    const { category } = req.params;
+    const products = await Product.find({ category }).sort({ createdAt: -1 });
+    res.json(products);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
