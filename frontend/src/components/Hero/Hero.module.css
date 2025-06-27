@@ -1,0 +1,16 @@
+.bg {
+  background: url("assets/images/hero.jpg");
+  background-position: 50% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3); /* Qaranlıq qat */
+  z-index: 1;
+  pointer-events: none;
+}

@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Mulish";
+  src: url("assets/fonts/Mulish-Regular.ttf");
+}
+
+body {
+  font-family: "Mulish", sans-serif;
+}
