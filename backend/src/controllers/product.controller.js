@@ -5,29 +5,32 @@ import fs from "fs";
 export const createProduct = async (req, res) => {
   try {
     const { title, description, category } = req.body;
-    const file = req.file;
+    const files = req.files;
 
-    if (!file) {
-      return res.status(400).json({ message: "Şəkil göndərilməyib" });
+    if (!files || files.length === 0) {
+      return res.status(400).json({ message: "Şəkil(ər) göndərilməyib" });
     }
 
-    // Cloudinary-yə yüklə
-    const result = await cloudinary.uploader.upload(file.path);
+    // Bütün şəkilləri Cloudinary-yə yüklə
+    const uploadedImageUrls = [];
 
-    // Məlumatı DB-yə yaz
+    for (const file of files) {
+      const result = await cloudinary.uploader.upload(file.path);
+      uploadedImageUrls.push(result.secure_url);
+      fs.unlinkSync(file.path); // Yüklənəndən sonra faylı sil
+    }
+
     const newProduct = await Product.create({
       title,
       description,
       category,
-      imageUrl: result.secure_url, // Cloudinary link
+      imageUrls: uploadedImageUrls,
     });
-
-    // Şəkil serverdən silinsin (müvəqqəti fayl)
-    fs.unlinkSync(file.path);
 
     res.status(201).json(newProduct);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    console.error(err);
+    res.status(500).json({ message: "Server xətası" });
   }
 };
 
@@ -55,7 +58,7 @@ export const deleteProductById = async (req, res) => {
     const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) return res.status(404).json({ message: "Şəkil tapılmadı" });
 
-    res.json({ message: "Şəkil silindi", deletedProduct: product });
+    res.json({ message: "Məhsul silindi", deletedProduct: product });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -64,26 +67,27 @@ export const deleteProductById = async (req, res) => {
 export const updateProductById = async (req, res) => {
   try {
     const { title, description, category } = req.body;
-    const file = req.file;
+    const files = req.files; // Çoxlu fayllar
 
     const product = await Product.findById(req.params.id);
     if (!product) return res.status(404).json({ message: "Product tapılmadı" });
 
-    // Yeni şəkil yüklənibsə Cloudinary-ə göndər
-    let imageUrl = product.imageUrl;
-    if (file) {
-      const result = await cloudinary.uploader.upload(file.path);
-      imageUrl = result.secure_url;
+    let imageUrls = product.imageUrls || [];
 
-      // Serverdəki müvəqqəti faylı sil
-      fs.unlinkSync(file.path);
+    if (files && files.length > 0) {
+      // Yeni şəkilləri Cloudinary-ə yüklə
+      for (const file of files) {
+        const result = await cloudinary.uploader.upload(file.path);
+        imageUrls.push(result.secure_url);
+        fs.unlinkSync(file.path);
+      }
     }
 
-    // Productu yenilə
+    // Məhsulu yenilə
     product.title = title || product.title;
     product.description = description || product.description;
     product.category = category || product.category;
-    product.imageUrl = imageUrl;
+    product.imageUrls = imageUrls;
 
     const updatedProduct = await product.save();
 
@@ -95,7 +99,7 @@ export const updateProductById = async (req, res) => {
 
 export const getRandomProducts = async (req, res) => {
   try {
-    const products = await Product.aggregate([{ $sample: { size: 3 } }]);
+    const products = await Product.aggregate([{ $sample: { size: 5 } }]);
     res.json(products);
   } catch (err) {
     res.status(500).json({ message: err.message });

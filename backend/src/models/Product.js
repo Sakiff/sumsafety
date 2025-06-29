@@ -1,20 +1,12 @@
 import mongoose from "mongoose";
 
+// models/product.js
 const productSchema = new mongoose.Schema(
   {
-    title: {
-      type: String,
-      required: true,
-    },
+    title: { type: String, required: true },
     description: String,
-    imageUrl: {
-      type: String,
-      required: true,
-    },
-    category: {
-      type: String,
-      required: true,
-    },
+    imageUrls: { type: [String], required: true }, // DƏYİŞDİ
+    category: { type: String, required: true },
   },
   { timestamps: true }
 );

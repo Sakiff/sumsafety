@@ -14,12 +14,12 @@ import { verifyToken } from "../middlewares/auth.js";
 const router = express.Router();
 const upload = multer({ dest: "uploads/" });
 
-router.post("/", upload.single("image"), verifyToken, createProduct);
+router.post("/", upload.array("images", 5), verifyToken, createProduct);
 router.get("/", getAllProducts);
 router.get("/random", getRandomProducts);
 router.get("/category/:category", getProductsByCategory);
 router.get("/:id", getProductById);
 router.delete("/:id", verifyToken, deleteProductById);
-router.put("/:id", upload.single("image"), verifyToken, updateProductById);
+router.put("/:id", upload.array("images", 5), verifyToken, updateProductById);
 
 export default router;

@@ -1,5 +1,5 @@
 .bg {
-  background: url("assets/images/hero.jpg");
+  background: url("/assets/images/hero.jpg");
   background-position: 50% 50%;
   background-size: cover;
   background-repeat: no-repeat;

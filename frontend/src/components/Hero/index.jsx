@@ -1,41 +1,41 @@
 import React from "react";
 import styles from "./Hero.module.css";
 import { FaArrowRight } from "react-icons/fa6";
-// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
 
-const GRID_SIZE = 6;
+const GRID_SIZE = 4;
+
 const tiles = Array.from({ length: GRID_SIZE * GRID_SIZE });
 
 const Hero = () => {
   return (
     <div className={`relative px-16 ${styles.bg}`}>
       {/* Kvadrat animasiya overlay */}
-      <div className="absolute inset-0 z-0 grid grid-cols-6 grid-rows-6 pointer-events-none">
+      <div className="absolute inset-0 z-0 grid grid-cols-4 grid-rows-4 pointer-events-none">
         {tiles.map((_, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
             transition={{
-              duration: 0.6,
-              delay: ((i % GRID_SIZE) + Math.floor(i / GRID_SIZE)) * 0.05,
+              duration: 1,
+              delay: ((i % GRID_SIZE) + Math.floor(i / GRID_SIZE)) * 0.03,
             }}
             className="w-full h-full bg-black"
           />
         ))}
       </div>
 
-      {/* Qaranlıq qat */}
+      {/* Overlay */}
       <div className={styles.overlay}></div>
 
       {/* Məzmun */}
-      <div className="flex flex-col items-center sm:items-start justify-center text-white gap-5 py-[200px] sm:py-[220px] relative z-10">
+      <div className="flex flex-col items-center sm:items-start justify-center text-white gap-5 py-[120px] sm:py-[200px] relative z-10">
         <motion.p
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-          className=" text-sm sm:text-lg md:text-xl font-bold leading-relaxed"
+          className="text-sm sm:text-lg md:text-xl font-bold leading-relaxed"
         >
           İnşaatdan tibbi sahəyə – hər peşəyə uyğun geyimlər.
           <br />
@@ -52,10 +52,13 @@ const Hero = () => {
         </motion.strong>
 
         <motion.button
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1.2 }}
           whileHover="hover"
-          initial="initial"
-          className="relative group overflow-hidden rounded-full p-3 bg-amber-300 text-black flex items-center justify-center w-56 h-14 cursor-pointer"
+          className="relative group overflow-hidden rounded-full p-3 flex items-center justify-center w-56 h-14 cursor-pointer bg-black text-amber-300"
         >
+          {/* Default görünən sarı span */}
           <motion.span
             variants={{
               initial: { y: "100%" },
@@ -64,20 +67,21 @@ const Hero = () => {
                 transition: { duration: 0.4, ease: "easeOut" },
               },
             }}
-            className="absolute inset-0 flex items-center justify-center bg-black text-amber-300"
+            className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
           >
             Kataloqu kəşf et <FaArrowRight className="ml-2" />
           </motion.span>
 
+          {/* Hover zamanı görünəcək qara span */}
           <motion.span
             variants={{
-              initial: { y: "0%" },
+              initial: { y: "200%" },
               hover: {
-                y: "-100%",
+                y: "100%",
                 transition: { duration: 0.4, ease: "easeOut" },
               },
             }}
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 w-full h-full flex items-center justify-center bg-amber-300 text-black pointer-events-none"
           >
             Kataloqu kəşf et <FaArrowRight className="ml-2" />
           </motion.span>

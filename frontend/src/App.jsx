@@ -1,14 +1,23 @@
 import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import Root from "./pages/Root";
+import { lazy, Suspense } from "react";
+import LoadingSpinner from "./components/LoadingSpinner";
+import ScrollToTop from "./utils/ScrollToTop";
+
+const Root = lazy(() => import("./pages/Root"));
+const Home = lazy(() => import("./pages/Home"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 
 const App = () => {
   return (
-    <Routes>
-      <Route path="/" element={<Root />}>
-        <Route index element={<Home />} />
-      </Route>
-    </Routes>
+    <Suspense fallback={<LoadingSpinner />}>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Root />}>
+          <Route index element={<Home />} />
+          <Route path="mehsullar/:id" element={<ProductDetail />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 };
 
