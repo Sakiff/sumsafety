@@ -154,21 +154,23 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-3">
           {/* Logo Section */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-4 cursor-pointer"
-          >
-            <motion.span
-              whileHover={{ rotate: [0, -5, 5, -5, 0] }}
-              transition={{ duration: 0.5 }}
-              className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
+          <Link to="/" className="flex items-center space-x-2">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="flex items-center space-x-4 cursor-pointer"
             >
-              SSumSafety
-            </motion.span>
-            <span className="text-sm tracking-wide uppercase hidden sm:block">
-              Uniform
-            </span>
-          </motion.div>
+              <motion.span
+                whileHover={{ rotate: [0, -5, 5, -5, 0] }}
+                transition={{ duration: 0.5 }}
+                className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
+              >
+                SSumSafety
+              </motion.span>
+              <span className="text-sm tracking-wide uppercase hidden sm:block">
+                Uniform
+              </span>
+            </motion.div>
+          </Link>
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center space-x-6 relative">
