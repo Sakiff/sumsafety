@@ -7,6 +7,7 @@ import {
   FiChevronDown,
   FiChevronUp,
 } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -153,33 +154,33 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-3">
           {/* Logo Section */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-4 cursor-pointer"
-          >
-            <motion.span
-              whileHover={{ rotate: [0, -5, 5, -5, 0] }}
-              transition={{ duration: 0.5 }}
-              className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
+          <Link to="/" className="flex items-center space-x-2">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="flex items-center space-x-4 cursor-pointer"
             >
-              SSumSafety
-            </motion.span>
-            <span className="text-sm tracking-wide uppercase hidden sm:block">
-              Uniform
-            </span>
-          </motion.div>
+              <motion.span
+                whileHover={{ rotate: [0, -5, 5, -5, 0] }}
+                transition={{ duration: 0.5 }}
+                className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
+              >
+                SSumSafety
+              </motion.span>
+              <span className="text-sm tracking-wide uppercase hidden sm:block">
+                Uniform
+              </span>
+            </motion.div>
+          </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-6 relative">
-            <motion.a
-              href="#"
-              whileHover={{ y: -2, color: "#f59e0b" }}
-              className="transition-all"
-            >
-              HOME
-            </motion.a>
+          <div className="hidden lg:flex items-center space-x-6 relative">
+            <Link to="/">
+              <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
+                Əsas Səhifə
+              </motion.div>
+            </Link>
 
-            {/* SHOP Dropdown */}
+            {/* Kataloq Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setShopDropdownOpen(true)}
@@ -187,10 +188,9 @@ export default function Navbar() {
             >
               <motion.a
                 href="#"
-                whileHover={{ y: -2, color: "#f59e0b" }}
-                className="transition-all flex items-center"
+                className="transition-all flex items-center hover:text-[#f59e0b] hover:-translate-y-0.5"
               >
-                SHOP{" "}
+                Kataloq
                 {shopDropdownOpen ? (
                   <FiChevronUp className="ml-1" />
                 ) : (
@@ -233,7 +233,7 @@ export default function Navbar() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center px-4">
                         <span className="text-white font-bold text-xl">
-                          CATALOG 2024
+                          Kataloq {new Date().getFullYear()}
                         </span>
                         <motion.button
                           whileHover={{ scale: 1.05 }}
@@ -249,21 +249,17 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            <motion.a
-              href="#"
-              whileHover={{ y: -2, color: "#f59e0b" }}
-              className="transition-all"
-            >
-              BLOGS
-            </motion.a>
+            <Link to="/blog">
+              <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
+                Blog
+              </motion.div>
+            </Link>
 
-            <motion.a
-              href="#"
-              whileHover={{ y: -2, color: "#f59e0b" }}
-              className="transition-all"
-            >
-              CONTACT
-            </motion.a>
+            <Link to="/elaqe">
+              <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
+                Əlaqə
+              </motion.div>
+            </Link>
 
             <motion.a
               href="https://wa.me/994102656145"
@@ -297,7 +293,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Icon */}
-          <div className="flex items-center space-x-4 md:hidden">
+          <div className="flex items-center space-x-4 lg:hidden">
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -321,7 +317,7 @@ export default function Navbar() {
         initial={{ height: 0, opacity: 0 }}
         animate={{ height: "auto", opacity: 1 }}
         transition={{ duration: 0.3, delay: 0.4 }}
-        className="bg-white border-t hidden md:block"
+        className="bg-white border-t hidden lg:block"
       >
         <motion.ul
           variants={containerVariants}
@@ -350,7 +346,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-white border-t border-b overflow-hidden"
+            className="lg:hidden bg-white border-t border-b overflow-hidden"
           >
             <div className="p-4 space-y-4">
               {/* Search input - mobile */}
@@ -375,12 +371,14 @@ export default function Navbar() {
                 animate="show"
                 className="flex flex-col space-y-2 text-gray-800 font-medium"
               >
-                <motion.li
-                  variants={itemVariants}
-                  className="hover:text-amber-500 transition-all py-1.5"
-                >
-                  HOME
-                </motion.li>
+                <Link to="/">
+                  <motion.li
+                    variants={itemVariants}
+                    className="hover:text-amber-500 transition-all py-1.5"
+                  >
+                    Əsas Səhifə
+                  </motion.li>
+                </Link>
 
                 <motion.li
                   variants={itemVariants}
@@ -388,7 +386,7 @@ export default function Navbar() {
                   className="flex justify-between items-center py-1.5 cursor-pointer"
                 >
                   <span className="hover:text-amber-500 transition-all">
-                    SHOP
+                    Kataloq
                   </span>
                   {mobileShopOpen ? <FiChevronUp /> : <FiChevronDown />}
                 </motion.li>
@@ -425,18 +423,22 @@ export default function Navbar() {
                   )}
                 </AnimatePresence>
 
-                <motion.li
-                  variants={itemVariants}
-                  className="hover:text-amber-500 transition-all py-1.5"
-                >
-                  BLOGS
-                </motion.li>
-                <motion.li
-                  variants={itemVariants}
-                  className="hover:text-amber-500 transition-all py-1.5"
-                >
-                  CONTACT
-                </motion.li>
+                <Link to="/blog">
+                  <motion.li
+                    variants={itemVariants}
+                    className="hover:text-amber-500 transition-all py-1.5"
+                  >
+                    Blog
+                  </motion.li>
+                </Link>
+                <Link to="/contact">
+                  <motion.li
+                    variants={itemVariants}
+                    className="hover:text-amber-500 transition-all py-1.5"
+                  >
+                    Əlaqə
+                  </motion.li>
+                </Link>
               </motion.ul>
 
               {/* Nav links - grid */}
@@ -468,7 +470,7 @@ export default function Navbar() {
                 transition={{ delay: 0.3 }}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center space-x-2 mt-4"
+                className=" bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center space-x-2 mt-4"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

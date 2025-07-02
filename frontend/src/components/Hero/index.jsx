@@ -1,16 +1,60 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./Hero.module.css";
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
 
 const GRID_SIZE = 4;
-
 const tiles = Array.from({ length: GRID_SIZE * GRID_SIZE });
 
+// Array of background images
+const backgroundImages = [
+  "/assets/images/hero.jpg",
+  "/assets/images/hero_2.jpg",
+  // Add more images if needed
+];
+
 const Hero = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length
+      );
+    }, 4000); // Change every 4 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className={`relative px-16 ${styles.bg}`}>
-      {/* Kvadrat animasiya overlay */}
+      {/* Background images with sliding animation */}
+      {backgroundImages.map((image, index) => (
+        <motion.div
+          key={image}
+          className={`absolute inset-0 ${styles.bgImage}`}
+          style={{
+            backgroundImage: `url(${image})`,
+            zIndex: -2,
+          }}
+          initial={{ opacity: index === 0 ? 1 : 0 }}
+          animate={{
+            opacity: currentImageIndex === index ? 1 : 0,
+            x:
+              currentImageIndex === index
+                ? 0
+                : index < currentImageIndex
+                ? -100
+                : 100,
+          }}
+          transition={{
+            duration: 1,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+
+      {/* Grid animation overlay */}
       <div className="absolute inset-0 z-0 grid grid-cols-4 grid-rows-4 pointer-events-none">
         {tiles.map((_, i) => (
           <motion.div
@@ -29,7 +73,7 @@ const Hero = () => {
       {/* Overlay */}
       <div className={styles.overlay}></div>
 
-      {/* Məzmun */}
+      {/* Content */}
       <div className="flex flex-col items-center sm:items-start justify-center text-white gap-5 py-[120px] sm:py-[200px] relative z-10">
         <motion.p
           initial={{ opacity: 0, y: -30 }}
@@ -58,7 +102,6 @@ const Hero = () => {
           whileHover="hover"
           className="relative group overflow-hidden rounded-full p-3 flex items-center justify-center w-56 h-14 cursor-pointer bg-black text-amber-300"
         >
-          {/* Default görünən sarı span */}
           <motion.span
             variants={{
               initial: { y: "100%" },
@@ -72,7 +115,6 @@ const Hero = () => {
             Kataloqu kəşf et <FaArrowRight className="ml-2" />
           </motion.span>
 
-          {/* Hover zamanı görünəcək qara span */}
           <motion.span
             variants={{
               initial: { y: "200%" },
