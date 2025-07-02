@@ -81,7 +81,7 @@ export default function Navbar() {
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
-        className="bg-gray-800 text-white text-sm py-2 px-4"
+        className="bg-[color:#FFD22F] text-white text-sm py-2 px-4"
       >
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
           <motion.span
@@ -468,7 +468,7 @@ export default function Navbar() {
                 transition={{ delay: 0.3 }}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-block bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center space-x-2 mt-4"
+                className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center space-x-2 mt-4"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
