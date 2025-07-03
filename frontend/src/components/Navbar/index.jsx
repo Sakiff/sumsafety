@@ -82,7 +82,7 @@ export default function Navbar() {
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
-        className="bg-gray-800 text-white text-sm py-2 px-4"
+        className="bg-[#161F2E] text-white text-sm py-2 px-4"
       >
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
           <motion.span

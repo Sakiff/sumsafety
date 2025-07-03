@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { NavLink } from "react-router-dom";
 import { FiMail, FiPhone, FiMapPin, FiArrowUpRight } from "react-icons/fi";
 import { FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -42,11 +43,23 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Logo və Açıqlama */}
           <motion.div variants={itemVariants} className="space-y-6">
-            <div className="flex items-center">
-              <span className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                SSumSafety
-              </span>
-            </div>
+            <Link to="/" className="flex items-center space-x-2">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="flex items-center space-x-4 cursor-pointer"
+              >
+                <motion.span
+                  whileHover={{ rotate: [0, -5, 5, -5, 0] }}
+                  transition={{ duration: 0.5 }}
+                  className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
+                >
+                  SSumSafety
+                </motion.span>
+                <span className="text-sm tracking-wide uppercase hidden sm:block">
+                  Uniform
+                </span>
+              </motion.div>
+            </Link>
             <p className="text-gray-400 leading-relaxed">
               Ən son xəbərlər, trendlər və fikirlərlə tanış olun. Bilik
               paylaşdıqca çoxalır.
