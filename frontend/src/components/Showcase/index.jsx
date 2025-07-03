@@ -2,10 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import useFetch from "../../hooks/useFetch";
 import { useNavigate } from "react-router-dom";
+import LoadingSpinner from "../LoadingSpinner";
 
 const Showcase = () => {
-  const { data: products, error } = useFetch("/products/random");
+  const { data: products, loading, error } = useFetch("/products/random");
   const navigate = useNavigate();
+
+  if (loading) return <LoadingSpinner />;
 
   if (error)
     return <p className="text-center py-10 text-red-500">Xəta baş verdi.</p>;

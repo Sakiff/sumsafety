@@ -1,0 +1,16 @@
+.maskFade {
+  /* Mask effekti */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgb(165, 165, 165) 60%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(144, 144, 144) 20%,
+    transparent 100%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
