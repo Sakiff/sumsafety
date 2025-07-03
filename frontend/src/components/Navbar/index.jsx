@@ -180,6 +180,12 @@ export default function Navbar() {
               </motion.div>
             </Link>
 
+            <Link to="/haqqimizda">
+              <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
+                Haqqımızda
+              </motion.div>
+            </Link>
+
             {/* Kataloq Dropdown */}
             <div
               className="relative"
@@ -377,6 +383,15 @@ export default function Navbar() {
                     className="hover:text-amber-500 transition-all py-1.5"
                   >
                     Əsas Səhifə
+                  </motion.li>
+                </Link>
+
+                <Link to="/haqqimizda">
+                  <motion.li
+                    variants={itemVariants}
+                    className="hover:text-amber-500 transition-all py-1.5"
+                  >
+                    Haqqımızda
                   </motion.li>
                 </Link>
 
