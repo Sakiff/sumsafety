@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import useFetch from "../../hooks/useFetch";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +7,12 @@ import LoadingSpinner from "../LoadingSpinner";
 const Showcase = () => {
   const { data: products, loading, error } = useFetch("/products/random");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (products) {
+      window.scrollTo({ top: 0 });
+    }
+  }, [products]);
 
   if (loading) return <LoadingSpinner />;
 

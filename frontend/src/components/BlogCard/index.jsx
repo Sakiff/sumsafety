@@ -9,7 +9,7 @@ export default function BlogCard({ post }) {
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -5 }}
       transition={{ duration: 0.3 }}
-      className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-white group"
+      className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-white group h-[400px]"
     >
       <Link to={`/blog/${post.id}`} className="block h-full">
         {/* Şəkil hissəsi */}

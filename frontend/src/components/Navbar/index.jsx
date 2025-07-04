@@ -58,7 +58,6 @@ export default function Navbar() {
     ],
   };
 
-  // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -192,8 +191,8 @@ export default function Navbar() {
               onMouseEnter={() => setShopDropdownOpen(true)}
               onMouseLeave={() => setShopDropdownOpen(false)}
             >
-              <motion.a
-                href="#"
+              <Link
+                to={"/mehsullar"}
                 className="transition-all flex items-center hover:text-[#f59e0b] hover:-translate-y-0.5"
               >
                 Kataloq
@@ -202,7 +201,7 @@ export default function Navbar() {
                 ) : (
                   <FiChevronDown className="ml-1" />
                 )}
-              </motion.a>
+              </Link>
 
               <AnimatePresence>
                 {shopDropdownOpen && (
@@ -318,41 +317,15 @@ export default function Navbar() {
         </div>
       </motion.div>
 
-      {/* Bottom Navbar (desktop) */}
-      <motion.nav
-        initial={{ height: 0, opacity: 0 }}
-        animate={{ height: "auto", opacity: 1 }}
-        transition={{ duration: 0.3, delay: 0.4 }}
-        className="bg-white border-t hidden lg:block"
-      >
-        <motion.ul
-          variants={containerVariants}
-          initial="hidden"
-          animate="show"
-          className="max-w-7xl mx-auto flex flex-wrap justify-center gap-6 py-3 text-sm text-gray-700 font-medium"
-        >
-          {navLinks.map((link) => (
-            <motion.li
-              key={link}
-              variants={itemVariants}
-              whileHover={{ y: -2, color: "#f59e0b" }}
-              className="cursor-pointer transition-all"
-            >
-              {link}
-            </motion.li>
-          ))}
-        </motion.ul>
-      </motion.nav>
-
       {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
+            animate={{ height: "100vh", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden bg-white border-t border-b overflow-hidden"
+            className="lg:hidden bg-white border-t border-b overflow-auto fixed top-[84px] left-0 w-full z-40"
           >
             <div className="p-4 space-y-4">
               {/* Search input - mobile */}
@@ -377,7 +350,7 @@ export default function Navbar() {
                 animate="show"
                 className="flex flex-col space-y-2 text-gray-800 font-medium"
               >
-                <Link to="/">
+                <Link to="/" onClick={() => setMobileMenuOpen(false)}>
                   <motion.li
                     variants={itemVariants}
                     className="hover:text-amber-500 transition-all py-1.5"
@@ -386,7 +359,7 @@ export default function Navbar() {
                   </motion.li>
                 </Link>
 
-                <Link to="/haqqimizda">
+                <Link to="/haqqimizda" onClick={() => setMobileMenuOpen(false)}>
                   <motion.li
                     variants={itemVariants}
                     className="hover:text-amber-500 transition-all py-1.5"
@@ -395,16 +368,22 @@ export default function Navbar() {
                   </motion.li>
                 </Link>
 
-                <motion.li
-                  variants={itemVariants}
-                  onClick={() => setMobileShopOpen(!mobileShopOpen)}
-                  className="flex justify-between items-center py-1.5 cursor-pointer"
-                >
-                  <span className="hover:text-amber-500 transition-all">
+                <div className="flex justify-between items-center py-1.5">
+                  <Link
+                    to="/mehsullar"
+                    onClick={() => setMobileMenuOpen(false)} // Menyunu bağla
+                    className="hover:text-amber-500 transition-all"
+                  >
                     Kataloq
-                  </span>
-                  {mobileShopOpen ? <FiChevronUp /> : <FiChevronDown />}
-                </motion.li>
+                  </Link>
+
+                  <button
+                    onClick={() => setMobileShopOpen(!mobileShopOpen)}
+                    className="text-gray-800"
+                  >
+                    {mobileShopOpen ? <FiChevronUp /> : <FiChevronDown />}
+                  </button>
+                </div>
 
                 <AnimatePresence>
                   {mobileShopOpen && (
@@ -438,7 +417,7 @@ export default function Navbar() {
                   )}
                 </AnimatePresence>
 
-                <Link to="/blog">
+                <Link to="/blog" onClick={() => setMobileMenuOpen(false)}>
                   <motion.li
                     variants={itemVariants}
                     className="hover:text-amber-500 transition-all py-1.5"
@@ -446,7 +425,7 @@ export default function Navbar() {
                     Blog
                   </motion.li>
                 </Link>
-                <Link to="/contact">
+                <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
                   <motion.li
                     variants={itemVariants}
                     className="hover:text-amber-500 transition-all py-1.5"
@@ -454,25 +433,6 @@ export default function Navbar() {
                     Əlaqə
                   </motion.li>
                 </Link>
-              </motion.ul>
-
-              {/* Nav links - grid */}
-              <motion.ul
-                variants={containerVariants}
-                initial="hidden"
-                animate="show"
-                className="grid grid-cols-2 gap-2 pt-2 text-sm text-gray-700"
-              >
-                {navLinks.map((link) => (
-                  <motion.li
-                    key={link}
-                    variants={itemVariants}
-                    whileHover={{ x: 5, color: "#f59e0b" }}
-                    className="cursor-pointer transition-all py-1.5"
-                  >
-                    {link}
-                  </motion.li>
-                ))}
               </motion.ul>
 
               {/* WhatsApp button - mobile */}

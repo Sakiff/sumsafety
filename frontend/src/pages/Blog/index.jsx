@@ -103,30 +103,6 @@ export default function Blog() {
                 onMouseLeave={() => setIsHovered(null)}
               >
                 <BlogCard post={post} />
-
-                {/* Hover effekti */}
-                {isHovered === post.id && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="absolute inset-0 bg-black/20 rounded-xl pointer-events-none"
-                  />
-                )}
-
-                {/* Hover zamanı görünən düymə */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{
-                    opacity: isHovered === post.id ? 1 : 0,
-                    y: isHovered === post.id ? 0 : 10,
-                  }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute bottom-6 left-6"
-                >
-                  <button className="flex items-center bg-white text-[#FFBA00] px-4 py-2 rounded-full shadow-lg font-medium">
-                    Oxu <FiArrowRight className="ml-2" />
-                  </button>
-                </motion.div>
               </motion.div>
             ))}
           </AnimatePresence>

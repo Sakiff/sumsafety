@@ -47,6 +47,10 @@ const ProductDetail = () => {
     }
   }, [product]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [product]);
+
   const handleImageClick = (url) => {
     if (url !== productImage) {
       setProductImage(url);
@@ -76,6 +80,28 @@ const ProductDetail = () => {
 
   return (
     <div className="p-6 lg:p-16">
+      {/* Geri düyməsi */}
+      <button
+        onClick={() => navigate(-1)}
+        className="mb-6 inline-flex items-center gap-2 text-lg font-medium text-gray-700 hover:text-black transition cursor-pointer"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth="1.5"
+          stroke="currentColor"
+          className="w-5 h-5"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M15.75 19.5L8.25 12l7.5-7.5"
+          />
+        </svg>
+        Geri
+      </button>
+
       <div className="flex flex-col lg:flex-row gap-8 items-center">
         {/* Şəkil bölməsi */}
         <div className="w-full lg:w-1/2">

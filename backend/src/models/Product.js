@@ -5,7 +5,7 @@ const productSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     description: String,
-    imageUrls: { type: [String], required: true }, // DƏYİŞDİ
+    imageUrls: { type: [String], required: true },
     category: { type: String, required: true },
   },
   { timestamps: true }

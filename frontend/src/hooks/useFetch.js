@@ -3,11 +3,11 @@ import axiosInstance from "../api/axios";
 
 const useFetch = (url) => {
   const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(!!url); // yalnız URL varsa loading true olsun
+  const [loading, setLoading] = useState(!!url);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!url) return; // URL yoxdursa heçnə etmə
+    if (!url) return;
 
     const fetchData = async () => {
       try {
