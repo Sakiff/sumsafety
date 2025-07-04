@@ -8,6 +8,8 @@ const Home = lazy(() => import("./pages/Home"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 const App = () => {
   return (
@@ -19,6 +21,8 @@ const App = () => {
           <Route path="mehsullar/:id" element={<ProductDetail />} />
           <Route path="blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="haqqimizda" element={<About />} />
+          <Route path="elaqe" element={<Contact />} />
         </Route>
       </Routes>
     </Suspense>
