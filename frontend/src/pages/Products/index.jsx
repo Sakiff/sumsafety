@@ -4,7 +4,6 @@ import useFetch from "../../hooks/useFetch";
 import { motion } from "framer-motion";
 import LoadingSpinner from "../../components/LoadingSpinner";
 
-// Frontend görünən ad (label), backendə uyğun dəyər (value/slug)
 const categories = [
   { label: "Hamısı", value: "all" },
   { label: "Kostyumlar", value: "kostyumlar" },
@@ -22,6 +21,15 @@ const categories = [
 
 const ProductPage = () => {
   const [selectedValue, setSelectedValue] = useState("all");
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const selectedLabel =
     categories.find((cat) => cat.value === selectedValue)?.label || "Hamısı";
@@ -40,71 +48,150 @@ const ProductPage = () => {
   }, [products]);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-10 bg-gray-50 min-h-screen">
-      {/* Mobile Select */}
-      <div className="lg:hidden mb-6">
-        <label className="block mb-2 text-sm font-medium text-gray-700">
-          Kateqoriya seçin
-        </label>
-        <select
-          value={selectedValue}
-          onChange={(e) => setSelectedValue(e.target.value)}
-          className="block w-full p-3 text-sm border border-gray-300 rounded-md shadow-sm focus:ring-yellow-500 focus:border-yellow-500"
-        >
-          {categories.map((cat) => (
-            <option key={cat.value} value={cat.value}>
-              {cat.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-8">
-        {/* Sidebar - only on lg+ */}
-        <div className="hidden lg:block w-1/5">
-          <h2 className="text-xl font-bold mb-4 text-gray-700">
-            Kateqoriyalar
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {categories.map((cat) => (
-              <li
-                key={cat.value}
-                onClick={() => setSelectedValue(cat.value)}
-                className={`cursor-pointer px-4 py-2 rounded-lg text-sm text-gray-700 border border-gray-300 transition duration-200 ${
-                  selectedValue === cat.value
-                    ? "bg-[#FFB900] text-white border-yellow-500"
-                    : "hover:bg-yellow-100"
-                }`}
-              >
-                {cat.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Product Grid */}
-        <div className="w-full lg:w-4/5">
-          <motion.h2
-            className="text-2xl font-bold text-gray-800 mb-6"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+      {/* Floating Category Selector (Mobile) */}
+      <motion.div
+        className={`lg:hidden fixed z-20 w-full px-4 transition-all duration-300 ${
+          isScrolled
+            ? "pt-2 pb-3 bg-white shadow-md"
+            : "pt-4 pb-4 bg-transparent"
+        }`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+      >
+        <div className="relative">
+          <select
+            value={selectedValue}
+            onChange={(e) => setSelectedValue(e.target.value)}
+            className={`block w-full p-3 text-sm rounded-xl shadow-lg appearance-none focus:outline-none focus:ring-2 transition-all ${
+              isScrolled
+                ? "border border-gray-200 bg-white text-gray-700 focus:ring-yellow-400"
+                : "border-2 border-yellow-400 bg-yellow-50 text-gray-800 focus:ring-yellow-500"
+            }`}
           >
-            {selectedLabel == "Hamısı" ? "Bütün məhsullar" : selectedLabel}
-          </motion.h2>
+            {categories.map((cat) => (
+              <option key={cat.value} value={cat.value}>
+                {cat.label}
+              </option>
+            ))}
+          </select>
+          <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <svg
+              className={`w-5 h-5 ${
+                isScrolled ? "text-yellow-500" : "text-yellow-600"
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </div>
+        </div>
+      </motion.div>
 
-          {loading ? (
-            <LoadingSpinner />
-          ) : error ? (
-            <p className="text-red-600">Xəta baş verdi: {error.message}</p>
-          ) : products?.length === 0 ? (
-            <p className="text-gray-600">Məhsul tapılmadı.</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products.map((product) => (
-                <ProductCard key={product._id} product={product} />
-              ))}
+      <div className="pt-24 lg:pt-10 px-4 sm:px-6 lg:px-10 pb-10">
+        <div className="flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto">
+          {/* Sidebar - Glassmorphism Design */}
+          <motion.div
+            className="hidden lg:block w-64 flex-shrink-0"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-white/20">
+              <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-yellow-500 to-yellow-600 bg-clip-text text-transparent">
+                Kateqoriyalar
+              </h2>
+              <ul className="space-y-2">
+                {categories.map((cat) => (
+                  <motion.li
+                    key={cat.value}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <button
+                      onClick={() => setSelectedValue(cat.value)}
+                      className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                        selectedValue === cat.value
+                          ? "bg-gradient-to-r from-yellow-400 to-yellow-500 text-white shadow-md"
+                          : "bg-white/90 hover:bg-gray-100 text-gray-700 shadow-sm"
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  </motion.li>
+                ))}
+              </ul>
             </div>
-          )}
+          </motion.div>
+
+          {/* Product Grid */}
+          <div className="flex-1">
+            <motion.div
+              className="mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+                {selectedLabel === "Hamısı" ? "Bütün məhsullar" : selectedLabel}
+              </h2>
+              <div className="w-20 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full"></div>
+            </motion.div>
+
+            {loading ? (
+              <LoadingSpinner />
+            ) : error ? (
+              <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
+                <p className="text-red-700 font-medium">
+                  Xəta baş verdi: {error.message}
+                </p>
+              </div>
+            ) : products?.length === 0 ? (
+              <div className="text-center py-12">
+                <div className="inline-block p-6 bg-white rounded-full shadow-lg mb-4">
+                  <svg
+                    className="w-12 h-12 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-medium text-gray-700 mb-2">
+                  Məhsul tapılmadı
+                </h3>
+                <p className="text-gray-500">
+                  Seçdiyiniz kateqoriyada məhsul mövcud deyil
+                </p>
+              </div>
+            ) : (
+              <motion.div
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                {products.map((product) => (
+                  <ProductCard key={product._id} product={product} />
+                ))}
+              </motion.div>
+            )}
+          </div>
         </div>
       </div>
     </div>
