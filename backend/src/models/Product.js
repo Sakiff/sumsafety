@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-// models/product.js
 const productSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },

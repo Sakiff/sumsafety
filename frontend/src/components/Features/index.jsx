@@ -10,6 +10,7 @@ import {
   FaLeaf,
   FaHeadset,
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const features = [
   {
@@ -39,6 +40,8 @@ const features = [
 ];
 
 const Features = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="px-4 sm:px-8 lg:px-16 py-16 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-7xl mx-auto">
@@ -111,7 +114,10 @@ const Features = () => {
               standartlarına uyğun hazırlayır və daim müştəri məmnuniyyətini
               qoruyuruq.
             </p>
-            <button className="px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+            <button
+              className="px-6 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
+              onClick={() => navigate("/haqqimizda")}
+            >
               Ətraflı məlumat
             </button>
           </div>

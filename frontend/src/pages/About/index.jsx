@@ -71,7 +71,7 @@ export default function AboutSection() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-8 -right-8 bg-white p-6 rounded-2xl shadow-xl w-3/4">
+            <div className="absolute -bottom-8 -right-3 bg-white p-6 rounded-2xl shadow-xl w-3/4">
               <div className="flex items-center mb-2">
                 <div
                   className="p-2 rounded-full mr-3"

@@ -3,6 +3,7 @@ import ProductCard from "../../components/ProductCard";
 import useFetch from "../../hooks/useFetch";
 import { motion } from "framer-motion";
 import LoadingSpinner from "../../components/LoadingSpinner";
+import { useSearchParams } from "react-router-dom";
 
 const categories = [
   { label: "Hamısı", value: "all" },
@@ -20,13 +21,18 @@ const categories = [
 ];
 
 const ProductPage = () => {
-  const [selectedValue, setSelectedValue] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialCategory = searchParams.get("cat") || "all";
+
+  const [selectedValue, setSelectedValue] = useState(initialCategory);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    setSelectedValue(initialCategory);
+  }, [initialCategory]);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -59,46 +65,55 @@ const ProductPage = () => {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
       >
-        <div className="relative">
-          <select
-            value={selectedValue}
-            onChange={(e) => setSelectedValue(e.target.value)}
-            className={`block w-full p-3 text-sm rounded-xl shadow-lg appearance-none focus:outline-none focus:ring-2 transition-all ${
-              isScrolled
-                ? "border border-gray-200 bg-white text-gray-700 focus:ring-yellow-400"
-                : "border-2 border-yellow-400 bg-yellow-50 text-gray-800 focus:ring-yellow-500"
-            }`}
-          >
-            {categories.map((cat) => (
-              <option key={cat.value} value={cat.value}>
-                {cat.label}
-              </option>
-            ))}
-          </select>
-          <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-            <svg
-              className={`w-5 h-5 ${
-                isScrolled ? "text-yellow-500" : "text-yellow-600"
+        <div className="w-full">
+          <p className="text-sm font-semibold mb-2 text-gray-700 pl-1">
+            Kateqoriya seçin
+          </p>
+          <div className="relative">
+            <select
+              value={selectedValue}
+              onChange={(e) => {
+                const newValue = e.target.value;
+                setSelectedValue(newValue);
+                setSearchParams(newValue === "all" ? {} : { cat: newValue });
+              }}
+              className={`block w-full p-3 text-sm rounded-xl shadow-lg appearance-none focus:outline-none focus:ring-2 pr-10 transition-all ${
+                isScrolled
+                  ? "border border-gray-200 bg-white text-gray-700 focus:ring-yellow-400"
+                  : "border-2 border-yellow-400 bg-yellow-50 text-gray-800 focus:ring-yellow-500"
               }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
+              {categories.map((cat) => (
+                <option key={cat.value} value={cat.value}>
+                  {cat.label}
+                </option>
+              ))}
+            </select>
+            <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+              <svg
+                className={`w-5 h-5 ${
+                  isScrolled ? "text-yellow-500" : "text-yellow-600"
+                }`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
           </div>
         </div>
       </motion.div>
 
       <div className="pt-24 lg:pt-10 px-4 sm:px-6 lg:px-10 pb-10">
         <div className="flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto">
-          {/* Sidebar - Glassmorphism Design */}
+          {/* Sidebar */}
           <motion.div
             className="hidden lg:block w-64 flex-shrink-0"
             initial={{ opacity: 0, x: -50 }}
@@ -111,13 +126,14 @@ const ProductPage = () => {
               </h2>
               <ul className="space-y-2">
                 {categories.map((cat) => (
-                  <motion.li
-                    key={cat.value}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
+                  <motion.li key={cat.value} whileHover={{ scale: 1.02 }}>
                     <button
-                      onClick={() => setSelectedValue(cat.value)}
+                      onClick={() => {
+                        setSelectedValue(cat.value);
+                        setSearchParams(
+                          cat.value === "all" ? {} : { cat: cat.value }
+                        );
+                      }}
                       className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                         selectedValue === cat.value
                           ? "bg-gradient-to-r from-yellow-400 to-yellow-500 text-white shadow-md"
@@ -133,7 +149,7 @@ const ProductPage = () => {
           </motion.div>
 
           {/* Product Grid */}
-          <div className="flex-1">
+          <div className="flex-1 mt-5 lg:mt-0">
             <motion.div
               className="mb-8"
               initial={{ opacity: 0, y: 20 }}

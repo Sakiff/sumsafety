@@ -51,14 +51,6 @@ export default function BlogPost() {
               <FiArrowLeft className="mr-2" />
               Geri
             </Link>
-            <div className="flex space-x-4">
-              <button className="p-2 text-gray-500 hover:text-[#FFBA00] transition-colors">
-                <FiBookmark />
-              </button>
-              <button className="p-2 text-gray-500 hover:text-[#FFBA00] transition-colors">
-                <FiShare2 />
-              </button>
-            </div>
           </div>
         </div>
       </nav>

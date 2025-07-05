@@ -115,3 +115,27 @@ export const getProductsByCategory = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+export const searchProducts = async (req, res) => {
+  try {
+    const { query, limit } = req.query;
+
+    if (!query || query.trim() === "") {
+      return res.status(400).json({ message: "Axtarış sorğusu boşdur" });
+    }
+
+    const regex = new RegExp(query, "i");
+    const resultLimit = parseInt(limit) || 4;
+
+    const products = await Product.find({
+      $or: [{ title: { $regex: regex } }, { description: { $regex: regex } }],
+    })
+      .sort({ createdAt: -1 })
+      .limit(resultLimit);
+
+    res.json(products);
+  } catch (err) {
+    console.error("SEARCH PRODUCTS ERROR:", err);
+    res.status(500).json({ message: err.message });
+  }
+};
