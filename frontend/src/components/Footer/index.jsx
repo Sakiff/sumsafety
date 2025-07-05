@@ -1,13 +1,25 @@
 import { motion } from "framer-motion";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { FiMail, FiPhone, FiMapPin, FiArrowUpRight } from "react-icons/fi";
 import { FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { Link } from "react-router-dom";
+
+const productCategories = [
+  { label: "Kostyumlar", value: "kostyumlar" },
+  { label: "Eynəklər", value: "eynekler" },
+  { label: "Papaqlar", value: "papaqlar" },
+  { label: "Qulaqlıqlar", value: "qulaqliqlar" },
+  { label: "Ayaqqabılar", value: "ayaqqabilar" },
+  { label: "Kurtkalar", value: "kurtkalar" },
+  { label: "Əlcəklər", value: "elcekler" },
+  { label: "Nişanlar və kəmərlər", value: "nisanlar" },
+  { label: "Köynəklər", value: "koynekler" },
+  { label: "Mühafizə və tibb geyimləri", value: "muhafize" },
+  { label: "Jiletlər və aşbaz geyimləri", value: "jiletler" },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  // Animasiya variantları
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -39,9 +51,9 @@ const Footer = () => {
       className="bg-gradient-to-br from-gray-900 to-gray-800 text-white pt-20 pb-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Üst Hissə */}
+        {/* Top */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Logo və Açıqlama */}
+          {/* Logo and Description */}
           <motion.div variants={itemVariants} className="space-y-6">
             <Link to="/" className="flex items-center space-x-2">
               <motion.div
@@ -70,7 +82,7 @@ const Footer = () => {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-700 hover:bg-blue-400 text-white p-2 rounded-full transition-colors"
+                className="bg-gray-700 hover:bg-blue-400 text-white p-2 rounded-full"
               >
                 <FaTwitter className="w-4 h-4" />
               </motion.a>
@@ -79,7 +91,7 @@ const Footer = () => {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-700 hover:bg-gradient-to-r from-purple-500 to-pink-500 text-white p-2 rounded-full transition-colors"
+                className="bg-gray-700 hover:bg-gradient-to-r from-purple-500 to-pink-500 text-white p-2 rounded-full"
               >
                 <FaInstagram className="w-4 h-4" />
               </motion.a>
@@ -88,14 +100,14 @@ const Footer = () => {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-700 hover:bg-blue-600 text-white p-2 rounded-full transition-colors"
+                className="bg-gray-700 hover:bg-blue-600 text-white p-2 rounded-full"
               >
                 <FaLinkedinIn className="w-4 h-4" />
               </motion.a>
             </div>
           </motion.div>
 
-          {/* Sürətli Keçidlər */}
+          {/* Quick Links */}
           <motion.div variants={itemVariants} className="space-y-6">
             <h3 className="text-xl font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
               Sürətli Keçidlər
@@ -111,12 +123,12 @@ const Footer = () => {
                   }
                 >
                   <FiArrowUpRight className="mr-2 text-xs" />
-                  Ana Səhifə
+                  Əsas Səhifə
                 </NavLink>
               </li>
               <li>
                 <NavLink
-                  to="/about"
+                  to="/haqqimizda"
                   className={({ isActive }) =>
                     `flex items-center text-gray-400 hover:text-white transition-colors ${
                       isActive ? "text-white" : ""
@@ -137,12 +149,12 @@ const Footer = () => {
                   }
                 >
                   <FiArrowUpRight className="mr-2 text-xs" />
-                  Bloq
+                  Blog
                 </NavLink>
               </li>
               <li>
                 <NavLink
-                  to="/contact"
+                  to="/elaqe"
                   className={({ isActive }) =>
                     `flex items-center text-gray-400 hover:text-white transition-colors ${
                       isActive ? "text-white" : ""
@@ -162,62 +174,21 @@ const Footer = () => {
               Kateqoriyalar
             </h3>
             <ul className="space-y-3">
-              <li>
-                <NavLink
-                  to="/category/fashion"
-                  className={({ isActive }) =>
-                    `flex items-center text-gray-400 hover:text-white transition-colors ${
-                      isActive ? "text-white" : ""
-                    }`
-                  }
-                >
-                  <FiArrowUpRight className="mr-2 text-xs" />
-                  Moda
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/category/technology"
-                  className={({ isActive }) =>
-                    `flex items-center text-gray-400 hover:text-white transition-colors ${
-                      isActive ? "text-white" : ""
-                    }`
-                  }
-                >
-                  <FiArrowUpRight className="mr-2 text-xs" />
-                  Texnologiya
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/category/sports"
-                  className={({ isActive }) =>
-                    `flex items-center text-gray-400 hover:text-white transition-colors ${
-                      isActive ? "text-white" : ""
-                    }`
-                  }
-                >
-                  <FiArrowUpRight className="mr-2 text-xs" />
-                  İdman
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/category/travel"
-                  className={({ isActive }) =>
-                    `flex items-center text-gray-400 hover:text-white transition-colors ${
-                      isActive ? "text-white" : ""
-                    }`
-                  }
-                >
-                  <FiArrowUpRight className="mr-2 text-xs" />
-                  Səyahət
-                </NavLink>
-              </li>
+              {productCategories.map((cat) => (
+                <li key={cat.value}>
+                  <Link
+                    to={`/mehsullar?cat=${cat.value}`}
+                    className="flex items-center text-gray-400 hover:text-white transition-colors"
+                  >
+                    <FiArrowUpRight className="mr-2 text-xs" />
+                    {cat.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </motion.div>
 
-          {/* Əlaqə */}
+          {/* Contact Info */}
           <motion.div variants={itemVariants} className="space-y-6">
             <h3 className="text-xl font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
               Əlaqə
@@ -226,7 +197,7 @@ const Footer = () => {
               <li className="flex items-start">
                 <FiMapPin className="mt-1 mr-3 text-gray-400 flex-shrink-0" />
                 <a
-                  href="https://www.google.com/maps/place/FixSafety+MMC/@40.3961376,49.7857097,11310m/data=!3m1!1e3!4m6!3m5!1s0x40308701bf351377:0x587b829572132ab6!8m2!3d40.4143807!4d49.8596585!16s%2Fg%2F11vwn9sdl7?entry=ttu&g_ep=EgoyMDI1MDYzMC4wIKXMDSoASAFQAw%3D%3D"
+                  href="https://www.google.com/maps?q=FixSafety+MMC"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors"
@@ -246,7 +217,7 @@ const Footer = () => {
               <li className="flex items-start">
                 <FiPhone className="mt-1 mr-3 text-gray-400 flex-shrink-0" />
                 <a
-                  href="tel:+994123456789"
+                  href="tel:+994556516947"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   +994 55 651 69 47
@@ -256,7 +227,7 @@ const Footer = () => {
           </motion.div>
         </div>
 
-        {/* Alt Hissə */}
+        {/* Bottom */}
         <motion.div
           variants={itemVariants}
           className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center"
