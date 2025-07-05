@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiChevronDown, FiChevronUp, FiSearch, FiX } from "react-icons/fi";
+import { FiChevronDown, FiChevronUp, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
 const MobileMenu = ({
@@ -37,21 +37,6 @@ const MobileMenu = ({
           className="lg:hidden  bg-white border-t border-b overflow-auto fixed top-[84px] left-0 w-full z-40"
         >
           <div className="p-4 space-y-4">
-            {/* Search input - mobile */}
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="relative"
-            >
-              <input
-                type="text"
-                placeholder="Search..."
-                className="w-full px-4 py-2 rounded-full border border-gray-300 bg-amber-50 text-black focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm"
-              />
-              <FiSearch className="absolute top-2.5 right-3 text-gray-500" />
-            </motion.div>
-
             {/* Basic links */}
             <motion.ul
               variants={containerVariants}
@@ -59,41 +44,6 @@ const MobileMenu = ({
               animate="show"
               className="flex flex-col space-y-2 text-gray-800 font-medium"
             >
-              <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-                <motion.li
-                  variants={itemVariants}
-                  className="hover:text-amber-500 transition-all py-1.5"
-                >
-                  Əsas Səhifə
-                </motion.li>
-              </Link>
-
-              <Link to="/haqqimizda" onClick={() => setMobileMenuOpen(false)}>
-                <motion.li
-                  variants={itemVariants}
-                  className="hover:text-amber-500 transition-all py-1.5"
-                >
-                  Haqqımızda
-                </motion.li>
-              </Link>
-
-              <div className="flex justify-between items-center py-1.5">
-                <Link
-                  to="/mehsullar"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-amber-500 transition-all"
-                >
-                  Kataloq
-                </Link>
-
-                <button
-                  onClick={() => setMobileShopOpen(!mobileShopOpen)}
-                  className="text-gray-800"
-                >
-                  {mobileShopOpen ? <FiChevronUp /> : <FiChevronDown />}
-                </button>
-              </div>
-
               <AnimatePresence>
                 {mobileMenuOpen && (
                   <motion.div
@@ -118,21 +68,6 @@ const MobileMenu = ({
 
                       {/* İçliklər */}
                       <div className="mt-4 space-y-4">
-                        {/* Search input */}
-                        <motion.div
-                          initial={{ scale: 0.9, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ delay: 0.1 }}
-                          className="relative"
-                        >
-                          <input
-                            type="text"
-                            placeholder="Axtarış..."
-                            className="w-full px-4 py-2 rounded-full border border-gray-300 bg-amber-50 text-black focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-sm"
-                          />
-                          <FiSearch className="absolute top-2.5 right-3 text-gray-500" />
-                        </motion.div>
-
                         {/* Menü bağlantıları */}
                         <motion.ul
                           variants={containerVariants}

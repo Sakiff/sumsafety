@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import styles from "./Hero.module.css";
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const GRID_SIZE = 4;
 const tiles = Array.from({ length: GRID_SIZE * GRID_SIZE });
@@ -15,13 +16,14 @@ const backgroundImages = [
 
 const Hero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex(
         (prevIndex) => (prevIndex + 1) % backgroundImages.length
       );
-    }, 4000); // Change every 4 seconds
+    }, 4000);
 
     return () => clearInterval(interval);
   }, []);
@@ -99,6 +101,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.2 }}
+          onClick={() => navigate("/mehsullar")}
           whileHover="hover"
           className="relative group overflow-hidden rounded-full p-3 flex items-center justify-center w-56 h-14 cursor-pointer bg-black text-amber-300"
         >

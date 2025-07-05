@@ -23,6 +23,7 @@ const categories = [
 const ProductPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("cat") || "all";
+  const searchQuery = searchParams.get("search");
 
   const [selectedValue, setSelectedValue] = useState(initialCategory);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,10 +41,11 @@ const ProductPage = () => {
   const selectedLabel =
     categories.find((cat) => cat.value === selectedValue)?.label || "Hamısı";
 
-  const url =
-    selectedValue === "all"
-      ? "/products"
-      : `/products/category/${selectedValue}`;
+  const url = searchQuery
+    ? `/products/search?query=${encodeURIComponent(searchQuery)}`
+    : selectedValue === "all"
+    ? "/products"
+    : `/products/category/${selectedValue}`;
 
   const { data: products, loading, error } = useFetch(url);
 
@@ -114,19 +116,14 @@ const ProductPage = () => {
       <div className="pt-24 lg:pt-10 px-4 sm:px-6 lg:px-10 pb-10">
         <div className="flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto">
           {/* Sidebar */}
-          <motion.div
-            className="hidden lg:block w-64 flex-shrink-0"
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <div className="hidden lg:block w-64 flex-shrink-0">
             <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-white/20">
               <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-yellow-500 to-yellow-600 bg-clip-text text-transparent">
                 Kateqoriyalar
               </h2>
               <ul className="space-y-2">
                 {categories.map((cat) => (
-                  <motion.li key={cat.value} whileHover={{ scale: 1.02 }}>
+                  <li key={cat.value}>
                     <button
                       onClick={() => {
                         setSelectedValue(cat.value);
@@ -142,22 +139,26 @@ const ProductPage = () => {
                     >
                       {cat.label}
                     </button>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </div>
-          </motion.div>
+          </div>
 
           {/* Product Grid */}
-          <div className="flex-1 mt-5 lg:mt-0">
+          <div className="flex-1">
             <motion.div
-              className="mb-8"
+              className="my-10"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
-                {selectedLabel === "Hamısı" ? "Bütün məhsullar" : selectedLabel}
+                {searchQuery
+                  ? `“${searchQuery}” üçün nəticələr`
+                  : selectedLabel === "Hamısı"
+                  ? "Bütün məhsullar"
+                  : selectedLabel}
               </h2>
               <div className="w-20 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full"></div>
             </motion.div>

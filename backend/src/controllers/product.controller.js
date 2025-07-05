@@ -124,18 +124,28 @@ export const searchProducts = async (req, res) => {
       return res.status(400).json({ message: "Axtarış sorğusu boşdur" });
     }
 
-    const regex = new RegExp(query, "i");
-    const resultLimit = parseInt(limit) || 4;
+    const escapeRegex = (string) =>
+      string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-    const products = await Product.find({
+    const escapedQuery = escapeRegex(query);
+    const regex = new RegExp(escapedQuery, "i");
+
+    let searchQuery = Product.find({
       $or: [{ title: { $regex: regex } }, { description: { $regex: regex } }],
-    })
-      .sort({ createdAt: -1 })
-      .limit(resultLimit);
+    }).sort({ createdAt: -1 });
 
-    res.json(products);
+    if (limit) {
+      const resultLimit = parseInt(limit);
+      if (!isNaN(resultLimit) && resultLimit > 0) {
+        searchQuery = searchQuery.limit(resultLimit);
+      }
+    }
+
+    const products = await searchQuery;
+
+    res.status(200).json(products);
   } catch (err) {
-    console.error("SEARCH PRODUCTS ERROR:", err);
-    res.status(500).json({ message: err.message });
+    console.error("Search Error:", err.message);
+    res.status(500).json({ message: "Serverdə axtarış zamanı xəta baş verdi" });
   }
 };
