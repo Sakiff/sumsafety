@@ -9,7 +9,7 @@ export default function BlogCard({ post }) {
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -5 }}
       transition={{ duration: 0.3 }}
-      className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-white group h-[400px]"
+      className="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 bg-white group h-[420px]"
     >
       <Link to={`/blog/${post.id}`} className="block h-full">
         {/* Şəkil hissəsi */}
@@ -41,7 +41,7 @@ export default function BlogCard({ post }) {
           </h2>
 
           <p className="text-gray-600 line-clamp-2 mb-4">
-            {post.excerpt || "Məqalənin qısa təsviri burada yer alır..."}
+            {post.content || "Məqalənin qısa təsviri burada yer alır..."}
           </p>
         </div>
       </Link>
