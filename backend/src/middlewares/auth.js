@@ -1,3 +1,4 @@
+// middlewares/auth.js
 import jwt from "jsonwebtoken";
 
 export const verifyToken = (req, res, next) => {
@@ -18,7 +19,6 @@ export const verifyToken = (req, res, next) => {
 
   jwt.verify(token, process.env.JWT_SECRET, (err, admin) => {
     if (err) return res.status(403).json({ message: "Token düzgün deyil" });
-    // res.send("Token doğrulandı");
     req.admin = admin;
     next();
   });

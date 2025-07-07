@@ -67,15 +67,32 @@ export const deleteProductById = async (req, res) => {
 export const updateProductById = async (req, res) => {
   try {
     const { title, description, category } = req.body;
-    const files = req.files; // Çoxlu fayllar
+    const files = req.files;
 
     const product = await Product.findById(req.params.id);
     if (!product) return res.status(404).json({ message: "Product tapılmadı" });
 
     let imageUrls = product.imageUrls || [];
 
+    let deletedImages = req.body.deletedImages;
+
+    if (deletedImages) {
+      if (!Array.isArray(deletedImages)) {
+        deletedImages = [deletedImages];
+      }
+
+      for (const url of deletedImages) {
+        const parts = url.split("/");
+        const fileName = parts[parts.length - 1];
+        const publicId = fileName.split(".")[0];
+
+        await cloudinary.uploader.destroy(`products/${publicId}`);
+
+        imageUrls = imageUrls.filter((imgUrl) => imgUrl !== url);
+      }
+    }
+
     if (files && files.length > 0) {
-      // Yeni şəkilləri Cloudinary-ə yüklə
       for (const file of files) {
         const result = await cloudinary.uploader.upload(file.path);
         imageUrls.push(result.secure_url);
@@ -83,7 +100,6 @@ export const updateProductById = async (req, res) => {
       }
     }
 
-    // Məhsulu yenilə
     product.title = title || product.title;
     product.description = description || product.description;
     product.category = category || product.category;
@@ -93,7 +109,8 @@ export const updateProductById = async (req, res) => {
 
     res.json(updatedProduct);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    console.error("Update error:", err.message);
+    res.status(500).json({ message: "Yeniləmə zamanı xəta baş verdi" });
   }
 };
 

@@ -41,3 +41,31 @@ export const logout = (req, res) => {
 
   res.json({ message: "Uğurla çıxış edildi" });
 };
+
+export const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    // Token-dən gələn admin id-sinə görə istifadəçini tap
+    const admin = await Admin.findById(req.admin.id);
+    if (!admin) {
+      return res.status(404).json({ message: "Admin tapılmadı" });
+    }
+
+    // Mövcud parolu yoxla
+    const isMatch = await bcrypt.compare(currentPassword, admin.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Cari parol yanlışdır" });
+    }
+
+    // Yeni parolu hash et və saxla
+    const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+    admin.password = hashedNewPassword;
+    await admin.save();
+
+    res.status(200).json({ message: "Parol uğurla dəyişdirildi" });
+  } catch (err) {
+    console.error("Parol dəyişərkən xəta:", err);
+    res.status(500).json({ message: "Server xətası" });
+  }
+};
