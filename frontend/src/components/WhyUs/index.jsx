@@ -1,30 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import styles from "./WhyUs.module.css";
-
-const cardData = [
-  {
-    id: "01",
-    image: "/assets/images/trophy.png",
-    title: "İllərin təcrübəsinə əsaslanaraq",
-    description:
-      "Biz illərlə formalaşmış bilik və təcrübəmizlə müştəri məmnuniyyətini ön planda tutur ehtiyaclarını dərindən anlayır, keyfiyyətli məhsullar təqdim edirik.",
-  },
-  {
-    id: "02",
-    image: "/assets/images/award.png",
-    title: "KEYFİYYƏTƏ ZƏMANƏT",
-    description:
-      "Bütün məhsullarımız uzunömürlü və yüksək keyfiyyətli materiallardan hazırlanır. Hər alışınız bizim zəmanətimiz altındadır.",
-  },
-  {
-    id: "03",
-    image: "/assets/images/price.png",
-    title: "ƏN YAXŞI QİYMƏT ZƏMANƏTİ",
-    description:
-      "Eyni məhsulu daha ucuz qiymətə tapsanız, biz həmin qiyməti uyğunlaşdırırıq. Büdcənizi düşünürük.",
-  },
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -36,6 +13,10 @@ const fadeUp = {
 };
 
 const WhyUs = () => {
+  const { t } = useTranslation();
+
+  const cards = t("whyUs.cards", { returnObjects: true });
+
   return (
     <section className="px-6 sm:px-16">
       <motion.div
@@ -49,18 +30,18 @@ const WhyUs = () => {
           <h1
             className={`text-4xl lg:text-6xl font-black text-gray-200 ${styles.maskFade}`}
           >
-            BİZİ SEÇMƏK ÜÇÜN SƏBƏBLƏR
+            {t("whyUs.backgroundText")}
           </h1>
         </div>
 
         {/* Main Title */}
         <h1 className="relative z-10 text-center font-bold text-3xl sm:text-4xl text-black mb-16">
-          SƏBƏBLƏR AŞAĞIDADIR
+          {t("whyUs.mainTitle")}
         </h1>
 
         {/* Cards */}
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {cardData.map((card, index) => (
+          {cards.map((card, index) => (
             <motion.div
               key={card.id}
               className="relative flex flex-col gap-4 rounded-lg bg-white p-8 pt-12 shadow-md min-h-[340px]"
@@ -77,7 +58,18 @@ const WhyUs = () => {
                 {card.id}
               </div>
 
-              <img src={card.image} alt={card.title} className="w-16 h-16" />
+              {/* Image is static, kept as is */}
+              <img
+                src={`/assets/images/${
+                  card.id === "01"
+                    ? "trophy"
+                    : card.id === "02"
+                    ? "award"
+                    : "price"
+                }.png`}
+                alt={card.title}
+                className="w-16 h-16"
+              />
 
               <h2 className="uppercase font-bold text-xl text-black">
                 {card.title}

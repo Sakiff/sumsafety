@@ -1,6 +1,7 @@
-// components/Partners.tsx
 import React from "react";
 import Slider from "react-slick";
+import { useTranslation } from "react-i18next";
+
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -12,6 +13,8 @@ const partners = [
 ];
 
 const Partners = () => {
+  const { t } = useTranslation();
+
   const settings = {
     dots: false,
     infinite: true,
@@ -42,7 +45,9 @@ const Partners = () => {
   return (
     <section className="bg-white py-12">
       <div className="text-center mb-8">
-        <h2 className="text-3xl sm:text-4xl font-bold ">Əməkdaşlarımız</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold">
+          {t("partners.title")}
+        </h2>
       </div>
       <div className="px-6 sm:px-16">
         <Slider {...settings}>

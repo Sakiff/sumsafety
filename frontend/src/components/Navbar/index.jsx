@@ -1,27 +1,28 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiSearch, FiChevronDown, FiChevronUp } from "react-icons/fi";
-import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next"; // i18n hook
 import TopBar from "../TopBar";
 import MainNavbar from "../MainNavbar";
 import MobileMenu from "../MobileMenu";
 
 export default function Navbar() {
+  const { t } = useTranslation();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [shopDropdownOpen, setShopDropdownOpen] = useState(false);
 
+  // productCategories-də label sahəsini i18n vasitəsilə alırıq
   const productCategories = [
-    { label: "Kostyumlar", value: "kostyumlar" },
-    { label: "Eynəklər", value: "eynekler" },
-    { label: "Papaqlar", value: "papaqlar" },
-    { label: "Qulaqlıqlar", value: "qulaqliqlar" },
-    { label: "Ayaqqabılar", value: "ayaqqabilar" },
-    { label: "Kurtkalar", value: "kurtkalar" },
-    { label: "Əlcəklər", value: "elcekler" },
-    { label: "Nişanlar və kəmərlər", value: "nisanlar" },
-    { label: "Köynəklər", value: "koynekler" },
-    { label: "Mühafizə və tibb geyimləri", value: "muhafize" },
-    { label: "Jiletlər və aşbaz geyimləri", value: "jiletler" },
+    { label: t("categories.kostyumlar"), value: "kostyumlar" },
+    { label: t("categories.eynekler"), value: "eynekler" },
+    { label: t("categories.papaqlar"), value: "papaqlar" },
+    { label: t("categories.qulaqliqlar"), value: "qulaqliqlar" },
+    { label: t("categories.ayaqqabilar"), value: "ayaqqabilar" },
+    { label: t("categories.kurtkalar"), value: "kurtkalar" },
+    { label: t("categories.elcekler"), value: "elcekler" },
+    { label: t("categories.nisanlar"), value: "nisanlar" },
+    { label: t("categories.koynekler"), value: "koynekler" },
+    { label: t("categories.muhafize"), value: "muhafize" },
+    { label: t("categories.jiletler"), value: "jiletler" },
   ];
 
   return (

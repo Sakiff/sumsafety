@@ -2,8 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import SearchInput from "../SearchInput";
 import LanguageSwitcher from "../LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 const TopBar = () => {
+  const { t } = useTranslation();
+
   return (
     <motion.div
       initial={{ y: -30, opacity: 0 }}
@@ -18,8 +21,8 @@ const TopBar = () => {
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <p className="font-medium text-xs text-gray-300 group-hover:text-white transition-colors">
-            Daha təhlükəsiz, daha güvənli məhsullarımızla öndəyik.
+          <p className="font-medium text-xs text-gray-300 group-hover:text-white transition-colors whitespace-pre-line">
+            {t("topBar.slogan")}
           </p>
           <motion.div
             className="absolute bottom-0 left-0 h-[1px] bg-amber-400"
@@ -83,7 +86,7 @@ const TopBar = () => {
                 />
               </svg>
             </motion.div>
-            <span>055 651 69 47</span>
+            <span>{t("topBar.phone")}</span>
           </motion.a>
 
           {/* Location */}
@@ -118,7 +121,7 @@ const TopBar = () => {
               </svg>
             </motion.div>
 
-            <span>Ahmad Rajabli, Bakı</span>
+            <span>{t("topBar.location")}</span>
           </motion.a>
         </motion.div>
       </div>

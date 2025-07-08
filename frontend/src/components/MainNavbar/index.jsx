@@ -8,8 +8,8 @@ import {
   FiChevronUp,
   FiSearch,
 } from "react-icons/fi";
-import useFetch from "../../hooks/useFetch";
 import SearchInput from "../SearchInput";
+import { useTranslation } from "react-i18next";
 
 const MainNavbar = ({
   shopDropdownOpen,
@@ -20,6 +20,7 @@ const MainNavbar = ({
 }) => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <motion.div
@@ -49,13 +50,13 @@ const MainNavbar = ({
         <div className="hidden lg:flex items-center space-x-6 relative">
           <Link to="/">
             <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
-              Əsas Səhifə
+              {t("menu.home")}
             </motion.div>
           </Link>
 
           <Link to="/haqqimizda">
             <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
-              Haqqımızda
+              {t("menu.about")}
             </motion.div>
           </Link>
 
@@ -69,7 +70,7 @@ const MainNavbar = ({
               to="/mehsullar"
               className="transition-all flex items-center hover:text-[#f59e0b] hover:-translate-y-0.5"
             >
-              Kataloq
+              {t("menu.catalog")}
               {shopDropdownOpen ? (
                 <FiChevronUp className="ml-1" />
               ) : (
@@ -92,7 +93,7 @@ const MainNavbar = ({
                       to={`/mehsullar?cat=${cat.value}`}
                       className="text-sm text-gray-700 hover:text-amber-500 transition-all"
                     >
-                      {cat.label}
+                      {t(`categories.${cat.value}`)}
                     </Link>
                   ))}
 
@@ -104,7 +105,7 @@ const MainNavbar = ({
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent flex flex-col justify-center px-4">
                       <span className="text-white font-bold text-xl">
-                        Kataloq {new Date().getFullYear()}
+                        {t("menu.catalog")} {new Date().getFullYear()}
                       </span>
                       <motion.button
                         whileHover={{ scale: 1.05 }}
@@ -112,7 +113,7 @@ const MainNavbar = ({
                         onClick={() => navigate("/mehsullar")}
                         className="mt-2 bg-amber-400 text-black px-4 py-1.5 rounded-full text-sm font-bold hover:bg-amber-300 transition-all w-max"
                       >
-                        İndi bax →
+                        {t("menu.viewNow")} →
                       </motion.button>
                     </div>
                   </div>
@@ -123,13 +124,13 @@ const MainNavbar = ({
 
           <Link to="/blog">
             <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
-              Blog
+              {t("menu.blog")}
             </motion.div>
           </Link>
 
           <Link to="/elaqe">
             <motion.div className="transition-all hover:text-[#f59e0b] hover:-translate-y-0.5">
-              Əlaqə
+              {t("menu.contact")}
             </motion.div>
           </Link>
         </div>

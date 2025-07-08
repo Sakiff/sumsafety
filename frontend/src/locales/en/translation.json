@@ -8,5 +8,239 @@
     "title": "Today's Recommendations",
     "error": "An error occurred.",
     "noProducts": "No products found."
+  },
+  "topBar": {
+    "slogan": "We lead with safer, more reliable products.",
+    "phone": "+994 55 651 69 47",
+    "location": "Ahmad Rajabli, Baku"
+  },
+  "navbar": {
+    "home": "Home",
+    "about": "About Us",
+    "catalog": "Catalog",
+    "exploreNow": "Explore Now",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "categories": {
+    "kostyumlar": "Suits",
+    "eynekler": "Glasses",
+    "papaqlar": "Hats",
+    "qulaqliqlar": "Ear Protectors",
+    "ayaqqabilar": "Shoes",
+    "kurtkalar": "Jackets",
+    "elcekler": "Gloves",
+    "nisanlar": "Badges and Belts",
+    "koynekler": "Shirts",
+    "muhafize": "Protective and Medical Clothing",
+    "jiletler": "Vests and Chef Clothes"
+  },
+  "menu": {
+    "home": "Home",
+    "about": "About",
+    "catalog": "Catalog",
+    "viewNow": "View Now",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "search": {
+    "placeholder": "Search products...",
+    "viewMore": "View more results",
+    "noResults": "No products found matching your search."
+  },
+  "whyUs": {
+    "backgroundText": "REASONS TO CHOOSE US",
+    "mainTitle": "THE REASONS ARE BELOW",
+    "cards": [
+      {
+        "id": "01",
+        "title": "Based on Years of Experience",
+        "description": "With years of accumulated knowledge and experience, we prioritize customer satisfaction by understanding their needs deeply and delivering quality products."
+      },
+      {
+        "id": "02",
+        "title": "QUALITY GUARANTEE",
+        "description": "All our products are made from durable and high-quality materials. Every purchase is under our guarantee."
+      },
+      {
+        "id": "03",
+        "title": "BEST PRICE GUARANTEE",
+        "description": "If you find the same product cheaper elsewhere, we will match that price. We care about your budget."
+      }
+    ]
+  },
+  "partners": {
+    "title": "Our Partners"
+  },
+  "faq": {
+    "faqLabel": "FAQ",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Here you will find answers to the most common questions from our customers.",
+    "categories": {
+      "all": "All",
+      "general": "General",
+      "order": "Orders",
+      "customization": "Customization",
+      "delivery": "Delivery",
+      "warranty": "Warranty",
+      "payment": "Payment"
+    },
+    "contact": {
+      "notFound": "Didn't find the answer you were looking for?",
+      "button": "Contact Us",
+      "salesContact": "Contact our sales team"
+    },
+    "questions": [
+      {
+        "category": "general",
+        "question": "What products do you offer?",
+        "answer": "We offer a wide range of safety equipment including workwear, gloves, glasses, helmets, and more."
+      },
+      {
+        "category": "order",
+        "question": "How can I place an order?",
+        "answer": "You can place your order directly on our website or by contacting our sales team."
+      },
+      {
+        "category": "customization",
+        "question": "Can I customize products with my company logo?",
+        "answer": "Yes, we offer product customization services. Please contact us for more details."
+      },
+      {
+        "category": "delivery",
+        "question": "What is your delivery time?",
+        "answer": "Delivery time depends on product availability and destination, typically 3–7 business days."
+      },
+      {
+        "category": "warranty",
+        "question": "Do your products come with a warranty?",
+        "answer": "Yes, all our products come with a standard warranty. Contact us for more details."
+      },
+      {
+        "category": "payment",
+        "question": "What payment methods do you accept?",
+        "answer": "We accept credit cards, bank transfers, and cash payments for certain regions."
+      }
+    ]
+  },
+  "advantages": {
+    "title": "Our Advantages",
+    "subtitle": "Unique features we offer at SumSafety",
+    "ctaTitle": "Your safety is our top priority",
+    "ctaDescription": "At SumSafety, we produce all our products according to high quality standards and always maintain customer satisfaction.",
+    "ctaButton": "Learn more",
+    "items": [
+      {
+        "icon": "FaShieldAlt",
+        "hoverIcon": "FaCertificate",
+        "title": "Safety Standards",
+        "description": "Certified products in accordance with international regulations"
+      },
+      {
+        "icon": "FaHandsHelping",
+        "hoverIcon": "FaHandshake",
+        "title": "Trusted Partnerships",
+        "description": "Cooperation with 100+ local and international companies"
+      },
+      {
+        "icon": "FaRecycle",
+        "hoverIcon": "FaLeaf",
+        "title": "Sustainable Production",
+        "description": "Responsible production using eco-friendly materials"
+      },
+      {
+        "icon": "FaRegSmile",
+        "hoverIcon": "FaHeadset",
+        "title": "Guaranteed Satisfaction",
+        "description": "Customer support and fast solutions"
+      }
+    ]
+  },
+
+  "footer": {
+    "description": "Discover the latest news, trends, and insights. Knowledge grows when shared.",
+    "quickLinks": {
+      "title": "Quick Links",
+      "home": "Home",
+      "about": "About Us",
+      "blog": "Blog",
+      "contact": "Contact"
+    },
+    "categories": {
+      "title": "Categories"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "rights": "All rights reserved."
+  },
+  "productCategories": {
+    "kostyumlar": "Suits",
+    "eynekler": "Glasses",
+    "papaqlar": "Caps",
+    "qulaqliqlar": "Earmuffs",
+    "ayaqqabilar": "Footwear",
+    "kurtkalar": "Jackets",
+    "elcekler": "Gloves",
+    "nisanlar": "Badges & Belts",
+    "koynekler": "Shirts",
+    "muhafize": "Protective & Medical Wear",
+    "jiletler": "Vests & Chef Wear"
+  },
+  "about": {
+    "tag": "SumSafety",
+    "title": "A New Perspective on Safety",
+    "description": "At SumSafety, we redefine safety standards by offering innovative solutions in the workwear and protective equipment market.",
+    "whoWeAre": "Who Are We?",
+    "whoWeAreTitle": "We Build the Future of Safety",
+    "whoWeAreDesc": "As SumSafety, we provide innovative solutions to ensure the safety and comfort of workers across Azerbaijan and the region. With our high-quality products that comply with international standards, we contribute to the development of a safety culture in industrial sectors.",
+    "experience": "10+ Years of Experience",
+    "experienceDesc": "Our long-standing experience in the industry",
+    "quality": "Quality Assurance",
+    "qualityDesc": "All our products are certified to meet international and local standards.",
+    "customer": "Customer-Centric Approach",
+    "customerDesc": "We offer tailored solutions for each customer's needs.",
+    "stats": {
+      "customers": "Customers",
+      "products": "Products",
+      "experience": "Years of Experience",
+      "quality": "Quality"
+    },
+    "valuesTitle": "Our Values",
+    "valuesDesc": "The core principles and work culture we prioritize",
+    "values": {
+      "innovation": {
+        "title": "Innovation",
+        "desc": "We implement the latest technologies in the industry"
+      },
+      "reliability": {
+        "title": "Reliability",
+        "desc": "You can fully trust the quality of our products"
+      },
+      "global": {
+        "title": "Global Standards",
+        "desc": "Strict adherence to international safety standards"
+      }
+    }
+  },
+
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Get in touch with us, we’d be happy to assist you!",
+    "sendMessage": "Send us a message",
+    "fullName": "Full Name",
+    "enterName": "Enter your name",
+    "email": "Email Address",
+    "enterEmail": "Enter your email",
+    "message": "Your Message",
+    "enterMessage": "Write your message",
+    "send": "Send Message",
+    "addressTitle": "Our Address",
+    "addressLine1": "Nasimi district, Baku",
+    "addressLine2": "SumSafety MMC Group",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "workHours": "Working Hours",
+    "workHoursText": "Mon - Sat 09:00 - 18:00"
   }
 }

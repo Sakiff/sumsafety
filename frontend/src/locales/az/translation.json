@@ -8,5 +8,182 @@
     "title": "Bugünün tövsiyələri",
     "error": "Xəta baş verdi.",
     "noProducts": "Məhsullar tapılmadı."
+  },
+  "topBar": {
+    "slogan": "Daha təhlükəsiz, daha güvənli məhsullarımızla öndəyik.",
+    "phone": "055 651 69 47",
+    "location": "Ahmad Rajabli, Bakı"
+  },
+  "navbar": {
+    "home": "Əsas Səhifə",
+    "about": "Haqqımızda",
+    "catalog": "Kataloq",
+    "exploreNow": "İndi bax",
+    "blog": "Blog",
+    "contact": "Əlaqə"
+  },
+  "categories": {
+    "kostyumlar": "Kostyumlar",
+    "eynekler": "Eynəklər",
+    "papaqlar": "Papaqlar",
+    "qulaqliqlar": "Qulaqlıqlar",
+    "ayaqqabilar": "Ayaqqabılar",
+    "kurtkalar": "Kurtkalar",
+    "elcekler": "Əlcəklər",
+    "nisanlar": "Nişanlar və kəmərlər",
+    "koynekler": "Köynəklər",
+    "muhafize": "Mühafizə və tibb geyimləri",
+    "jiletler": "Jiletlər və aşbaz geyimləri"
+  },
+  "menu": {
+    "home": "Əsas Səhifə",
+    "about": "Haqqımızda",
+    "catalog": "Kataloq",
+    "viewNow": "İndi bax",
+    "blog": "Blog",
+    "contact": "Əlaqə"
+  },
+  "search": {
+    "placeholder": "Məhsul axtarın...",
+    "viewMore": "Daha çox nəticəyə bax",
+    "noResults": "Axtarışa uyğun məhsul tapılmadı."
+  },
+  "whyUs": {
+    "backgroundText": "BİZİ SEÇMƏK ÜÇÜN SƏBƏBLƏR",
+    "mainTitle": "SƏBƏBLƏR AŞAĞIDADIR",
+    "cards": [
+      {
+        "id": "01",
+        "title": "İllərin təcrübəsinə əsaslanaraq",
+        "description": "Biz illərlə formalaşmış bilik və təcrübəmizlə müştəri məmnuniyyətini ön planda tutur ehtiyaclarını dərindən anlayır, keyfiyyətli məhsullar təqdim edirik."
+      },
+      {
+        "id": "02",
+        "title": "KEYFİYYƏTƏ ZƏMANƏT",
+        "description": "Bütün məhsullarımız uzunömürlü və yüksək keyfiyyətli materiallardan hazırlanır. Hər alışınız bizim zəmanətimiz altındadır."
+      },
+      {
+        "id": "03",
+        "title": "ƏN YAXŞI QİYMƏT ZƏMANƏTİ",
+        "description": "Eyni məhsulu daha ucuz qiymətə tapsanız, biz həmin qiyməti uyğunlaşdırırıq. Büdcənizi düşünürük."
+      }
+    ]
+  },
+  "partners": {
+    "title": "Əməkdaşlarımız"
+  },
+  "faq": {
+    "title": "Tez-tez verilən suallar",
+    "subtitle": "SumSafety ilə əlaqəli ən çox verilən suallar və cavabları",
+    "categories": {
+      "all": "Hamısı",
+      "general": "Ümumi suallar",
+      "order": "Sifariş prosesi",
+      "customization": "Fərdiləşdirmə",
+      "delivery": "Çatdırılma",
+      "warranty": "Zəmanət",
+      "payment": "Ödəniş"
+    },
+    "questions": [
+      {
+        "question": "SumSafety hansı sahələr üçün iş geyimləri təklif edir?",
+        "answer": "SumSafety tikinti, sənaye, logistika, səhiyyə və daha bir çox sahələr üçün sertifikatlı iş geyimləri və təhlükəsizlik vasitələri təqdim edir. Məhsullarımız EN ISO 20471, EN ISO 11612 kimi beynəlxalq standartlara uyğundur.",
+        "category": "general"
+      },
+      {
+        "question": "Minimum sifariş miqdarı varmı?",
+        "answer": "Bəli, korporativ sifarişlər üçün minimum miqdar tələbi tətbiq olunur. Ətraflı məlumat üçün satış komandamızla əlaqə saxlayın. Pərakəndə alıcılar üçün minimum miqdar tələbi yoxdur.",
+        "category": "order"
+      },
+      {
+        "question": "Brend loqosunun geyim üzərində çapı mümkündürmü?",
+        "answer": "Bəli, şirkət loqonuzun və ya adınızın geyim üzərində çapı mümkündür. Biz həm termal transfer, həm də tikmə üsulu ilə fərdiləşdirmə təklif edirik. Çap üçün vektor formatlı (AI, EPS) fayl təqdim etməyiniz tövsiyə olunur.",
+        "category": "customization"
+      },
+      {
+        "question": "Çatdırılma müddəti nə qədərdir?",
+        "answer": "Stokda olan məhsullar üçün çatdırılma 1-3 iş günü ərzində baş tutur. Xüsusi sifarişlərdə müddət məhsul və miqdardan asılı olaraq 7-14 iş günü arasında dəyişir. Bakı şəhəri daxilində çatdırılma pulsuzdur.",
+        "category": "delivery"
+      },
+      {
+        "question": "Məhsulların keyfiyyət zəmanəti varmı?",
+        "answer": "Bəli, bütün məhsullarımız üçün 6 ay rəsmi zəmanət veririk. Material və tikiş qüsurlarına görə əvəzetmə və ya geri qaytarma hüququnuz qorunur. Zəmanət şərtləri məhsul növündən asılı olaraq dəyişə bilər.",
+        "category": "warranty"
+      },
+      {
+        "question": "Ödəniş üsulları hansılardır?",
+        "answer": "Nağd, kartla ödəniş, bank köçürməsi və hissə-hissə ödəniş seçimləri təqdim edirik. Korporativ müştərilər üçün 30 günə qədər təxirə salınmış ödəniş imkanı var.",
+        "category": "payment"
+      }
+    ],
+    "contact": {
+      "notFound": "Suallarınızın cavabını tapa bilmədiniz?",
+      "button": "Bizimlə əlaqə saxlayın",
+      "salesContact": "Satış nümayəndəsi ilə əlaqə saxlayın"
+    },
+    "faqLabel": "FAQ"
+  },
+  "advantages": {
+    "title": "Üstünlüklərimiz",
+    "subtitle": "SumSafety olaraq sizə təqdim etdiyimiz unikal xüsusiyyətlər",
+    "ctaTitle": "Sizin təhlükəsizliyiniz bizim üçün ən vacibdir",
+    "ctaDescription": "SumSafety olaraq, bütün məhsullarımızı yüksək keyfiyyət standartlarına uyğun hazırlayır və daim müştəri məmnuniyyətini qoruyuruq.",
+    "ctaButton": "Ətraflı məlumat",
+    "items": [
+      {
+        "icon": "FaShieldAlt",
+        "hoverIcon": "FaCertificate",
+        "title": "Təhlükəsizlik Standartları",
+        "description": "Beynəlxalq normativlərə uyğun sertifikatlı məhsullar"
+      },
+      {
+        "icon": "FaHandsHelping",
+        "hoverIcon": "FaHandshake",
+        "title": "Etibarlı Tərəfdaşlıq",
+        "description": "100+ yerli və xarici şirkətlə əməkdaşlıq"
+      },
+      {
+        "icon": "FaRecycle",
+        "hoverIcon": "FaLeaf",
+        "title": "Davamlı İstehsal",
+        "description": "Ekoloji materiallardan məsuliyyətli istehsal"
+      },
+      {
+        "icon": "FaRegSmile",
+        "hoverIcon": "FaHeadset",
+        "title": "Zəmanətli Məmnunluq",
+        "description": "Müştəri dəstəyi və sürətli həllər"
+      }
+    ]
+  },
+  "footer": {
+    "description": "Ən son xəbərlər, trendlər və fikirlərlə tanış olun. Bilik paylaşdıqca çoxalır.",
+    "quickLinks": {
+      "title": "Sürətli Keçidlər",
+      "home": "Əsas Səhifə",
+      "about": "Haqqımızda",
+      "blog": "Blog",
+      "contact": "Əlaqə"
+    },
+    "categories": {
+      "title": "Kateqoriyalar"
+    },
+    "contact": {
+      "title": "Əlaqə"
+    },
+    "rights": "Bütün hüquqlar qorunur."
+  },
+  "productCategories": {
+    "kostyumlar": "Kostyumlar",
+    "eynekler": "Eynəklər",
+    "papaqlar": "Papaqlar",
+    "qulaqliqlar": "Qulaqlıqlar",
+    "ayaqqabilar": "Ayaqqabılar",
+    "kurtkalar": "Kurtkalar",
+    "elcekler": "Əlcəklər",
+    "nisanlar": "Nişanlar və kəmərlər",
+    "koynekler": "Köynəklər",
+    "muhafize": "Mühafizə və tibb geyimləri",
+    "jiletler": "Jiletlər və aşbaz geyimləri"
   }
 }

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axiosInstance from "../../api/axios";
 import { FiSearch, FiX } from "react-icons/fi";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const SearchInput = ({ mobileVersion = false, onClose = () => {} }) => {
   const [query, setQuery] = useState("");
@@ -10,6 +11,7 @@ const SearchInput = ({ mobileVersion = false, onClose = () => {} }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (query.trim().length < 3) {
@@ -77,7 +79,7 @@ const SearchInput = ({ mobileVersion = false, onClose = () => {} }) => {
         )}
         <input
           type="text"
-          placeholder="Məhsul axtarın..."
+          placeholder={t("search.placeholder")}
           className={`w-full ${
             mobileVersion ? "pl-10 pr-4" : "pl-12 pr-4"
           } py-2 rounded-full border border-gray-300 shadow-sm focus:ring-2 focus:ring-yellow-500 focus:outline-none transition-all`}
@@ -120,12 +122,12 @@ const SearchInput = ({ mobileVersion = false, onClose = () => {} }) => {
                 onClick={handleMoreClick}
                 className="w-full px-4 py-3 text-center text-yellow-600 hover:bg-gray-50 text-sm font-medium"
               >
-                Daha çox nəticəyə bax →
+                {t("search.viewMore")} →
               </button>
             </>
           ) : (
             <div className="px-4 py-3 text-sm text-gray-500">
-              Axtarışa uyğun məhsul tapılmadı.
+              {t("search.noResults")}
             </div>
           )}
         </div>
