@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import SearchInput from "../SearchInput";
+import LanguageSwitcher from "../LanguageSwitcher";
 
 const TopBar = () => {
   return (
@@ -55,6 +56,8 @@ const TopBar = () => {
               <path d="M12 0C5.373 0 0 5.373 0 12c0 2.121.555 4.087 1.524 5.802L0 24l6.364-1.682A11.957 11.957 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.905 0-3.675-.496-5.196-1.36l-.372-.208-3.78 1.001.986-3.837-.24-.393C2.8 15.758 2.182 13.934 2.182 12c0-5.42 4.398-9.818 9.818-9.818S21.818 6.58 21.818 12 17.42 21.818 12 21.818z" />
             </svg>
           </motion.a>
+
+          <LanguageSwitcher />
 
           {/* Phone */}
           <motion.a

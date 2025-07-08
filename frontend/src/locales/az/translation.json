@@ -1,0 +1,12 @@
+{
+  "hero": {
+    "subtitle": "İnşaatdan tibbi sahəyə – hər peşəyə uyğun geyimlər.\nTəhlükəsizliyin və rahatlığın ünvanı.",
+    "title": "Sumsafety",
+    "button": "Kataloqu kəşf et"
+  },
+  "showcase": {
+    "title": "Bugünün tövsiyələri",
+    "error": "Xəta baş verdi.",
+    "noProducts": "Məhsullar tapılmadı."
+  }
+}

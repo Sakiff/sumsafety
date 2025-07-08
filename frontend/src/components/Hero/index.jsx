@@ -3,11 +3,11 @@ import styles from "./Hero.module.css";
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const GRID_SIZE = 4;
 const tiles = Array.from({ length: GRID_SIZE * GRID_SIZE });
 
-// Array of background images
 const backgroundImages = [
   "/assets/images/hero.jpg",
   "/assets/images/hero_2.jpg",
@@ -17,6 +17,7 @@ const backgroundImages = [
 const Hero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -83,9 +84,7 @@ const Hero = () => {
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
           className="text-sm sm:text-lg md:text-xl font-bold leading-relaxed"
         >
-          İnşaatdan tibbi sahəyə – hər peşəyə uyğun geyimlər.
-          <br />
-          Təhlükəsizliyin və rahatlığın ünvanı.
+          {t("hero.subtitle")}
         </motion.p>
 
         <motion.strong
@@ -94,7 +93,7 @@ const Hero = () => {
           transition={{ duration: 1.2, delay: 0.6, ease: "easeInOut" }}
           className="text-5xl sm:text-7xl md:text-8xl font-bold uppercase"
         >
-          Sumsafety
+          {t("hero.title")}
         </motion.strong>
 
         <motion.button
@@ -115,7 +114,7 @@ const Hero = () => {
             }}
             className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
           >
-            Kataloqu kəşf et <FaArrowRight className="ml-2" />
+            {t("hero.button")} <FaArrowRight className="ml-2" />
           </motion.span>
 
           <motion.span
@@ -128,7 +127,7 @@ const Hero = () => {
             }}
             className="absolute inset-0 w-full h-full flex items-center justify-center bg-amber-300 text-black pointer-events-none"
           >
-            Kataloqu kəşf et <FaArrowRight className="ml-2" />
+            {t("hero.button")} <FaArrowRight className="ml-2" />
           </motion.span>
         </motion.button>
       </div>

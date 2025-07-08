@@ -3,8 +3,10 @@ import { motion } from "framer-motion";
 import useFetch from "../../hooks/useFetch";
 import { useNavigate } from "react-router-dom";
 import LoadingSpinner from "../LoadingSpinner";
+import { useTranslation } from "react-i18next";
 
 const Showcase = () => {
+  const { t } = useTranslation();
   const { data: products, loading, error } = useFetch("/products/random");
   const navigate = useNavigate();
 
@@ -17,7 +19,9 @@ const Showcase = () => {
   if (loading) return <LoadingSpinner />;
 
   if (error)
-    return <p className="text-center py-10 text-red-500">Xəta baş verdi.</p>;
+    return (
+      <p className="text-center py-10 text-red-500">{t("showcase.error")}</p>
+    );
 
   return (
     <motion.div className="py-14 px-6 sm:px-16">
@@ -28,7 +32,7 @@ const Showcase = () => {
         viewport={{ once: true, amount: 0.3 }}
         className="text-2xl sm:text-3xl font-bold text-center bg-black text-white rounded-full py-2 px-6 inline-block mx-auto"
       >
-        Bugünün tövsiyələri
+        {t("showcase.title")}
       </motion.h2>
 
       <motion.div
@@ -77,7 +81,7 @@ const Showcase = () => {
           ))
         ) : (
           <p className="text-center col-span-full text-gray-500">
-            Məhsullar tapılmadı.
+            {t("showcase.noProducts")}
           </p>
         )}
       </motion.div>
