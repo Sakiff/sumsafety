@@ -1,20 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiFilter } from "react-icons/fi";
 import { blogPosts } from "../../data/blogPosts";
 import BlogCard from "../../components/BlogCard/index";
 import { useTranslation } from "react-i18next";
 
-const categories = ["Hamısı", "Media", "Moda", "Ümumi"];
+// Dilə uyğun kateqoriyalar
+const localizedCategories = {
+  az: ["Hamısı", "Media", "Moda", "Ümumi"],
+  en: ["All", "Media", "Fashion", "General"],
+  ru: ["Все", "Медиа", "Мода", "Общее"],
+};
 
-// Animasiya variantları
 const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
@@ -23,23 +25,26 @@ const item = {
   show: {
     y: 0,
     opacity: 1,
-    transition: {
-      duration: 0.5,
-    },
+    transition: { duration: 0.5 },
   },
 };
 
 export default function Blog() {
-  const [selectedCategory, setSelectedCategory] = useState("Hamısı");
-  const [isHovered, setIsHovered] = useState(null);
   const { i18n } = useTranslation();
   const lang = i18n.language || "az";
+  const categories = localizedCategories[lang];
+  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
+  const [isHovered, setIsHovered] = useState(null);
 
-  // Filtrləmə funksiyası: category eyni olmalı və category "Hamısı" seçilibsə, hamısını göstərir
+  // 🌐 Dil dəyişdikdə 0-cı kateqoriyanı seç
+  useEffect(() => {
+    setSelectedCategory(localizedCategories[lang][0]);
+  }, [lang]);
+
   const filteredPosts =
-    selectedCategory === "Hamısı"
+    selectedCategory === categories[0]
       ? blogPosts
-      : blogPosts.filter((post) => post.category === selectedCategory);
+      : blogPosts.filter((post) => post.category[lang] === selectedCategory);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12">

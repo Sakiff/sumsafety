@@ -79,7 +79,7 @@ export default function BlogPost() {
           <div className="p-8">
             <div className="flex flex-wrap items-center gap-4 mb-6">
               <span className="px-3 py-1 bg-indigo-100 text-[#FFBA00] text-sm font-medium rounded-full">
-                {post.category}
+                {post.category[lang]}
               </span>
               <div className="flex items-center text-gray-500 text-sm">
                 <FiClock className="mr-1" />
@@ -136,7 +136,7 @@ export default function BlogPost() {
                     </div>
                     <div>
                       <span className="text-xs font-medium text-indigo-600">
-                        {p.category}
+                        {p.category[lang]}
                       </span>
                       <h4 className="text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
                         {p.title[lang]}

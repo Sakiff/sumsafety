@@ -185,5 +185,60 @@
     "koynekler": "Köynəklər",
     "muhafize": "Mühafizə və tibb geyimləri",
     "jiletler": "Jiletlər və aşbaz geyimləri"
+  },
+  "about": {
+    "tag": "SumSafety",
+    "title": "Təhlükəsizliyə Yeni Baxış",
+    "description": "SumSafety olaraq, iş geyimləri və qoruyucu vasitələr bazarında innovativ həllər təqdim edərək təhlükəsizlik standartlarını yenidən müəyyən edirik.",
+    "whoWeAre": "Biz Kimik?",
+    "whoWeAreTitle": "Təhlükəsizliyin Gələcəyini Qururuq",
+    "whoWeAreDesc": "SumSafety olaraq, Azərbaycan və region üzrə işçilərin təhlükəsizliyini və rahatlığını təmin edən innovativ həllər təqdim edirik. Beynəlxalq standartlara uyğun, yüksək keyfiyyətli məhsullarımızla sənaye sahələrində təhlükəsizlik mədəniyyətinin inkişafına töhfə veririk.",
+    "experience": "10+ İllik Təcrübə",
+    "experienceDesc": "Sənayedə uzun illərə dayanan təcrübəmiz",
+    "quality": "Keyfiyyət Zəmanəti",
+    "qualityDesc": "Bütün məhsullarımız beynəlxalq sertifikatlar və yerli standartlara uyğunluq təsdiqinə malikdir.",
+    "customer": "Müştəri Mərkəzli Yanaşma",
+    "customerDesc": "Hər bir müştərimizin ehtiyaclarına xüsusi həllər təqdim edirik.",
+    "stats": {
+      "customers": "Müştəri",
+      "products": "Məhsul",
+      "experience": "İl Təcrübə",
+      "quality": "Keyfiyyət"
+    },
+    "valuesTitle": "Dəyərlərimiz",
+    "valuesDesc": "Bizim üçün vacib olan prinsiplər və iş mədəniyyətimiz",
+    "values": {
+      "innovation": {
+        "title": "İnnovasiya",
+        "desc": "Sənayedə ən son texnologiyaları tətbiq edirik"
+      },
+      "reliability": {
+        "title": "Etibarlılıq",
+        "desc": "Məhsullarımızın keyfiyyətinə tam etibar edə bilərsiniz"
+      },
+      "global": {
+        "title": "Qlobal Standartlar",
+        "desc": "Beynəlxalq təhlükəsizlik standartlarına ciddi riayət"
+      }
+    }
+  },
+  "contact": {
+    "title": "Əlaqə",
+    "subtitle": "Bizimlə əlaqə saxlayın, sizə kömək etməkdən şad olarıq!",
+    "sendMessage": "Bizə mesaj göndərin",
+    "fullName": "Ad Soyad",
+    "enterName": "Adınızı daxil edin",
+    "email": "Email ünvanı",
+    "enterEmail": "Emailinizi daxil edin",
+    "message": "Mesajınız",
+    "enterMessage": "Mesajınızı yazın",
+    "send": "Mesajı göndər",
+    "addressTitle": "Ünvanımız",
+    "addressLine1": "Bakı şəhəri, Nəsimi rayonu",
+    "addressLine2": "SumSafety MMC Group",
+    "emailLabel": "Email",
+    "phoneLabel": "Telefon",
+    "workHours": "İş saatları",
+    "workHoursText": "B.e - Ş. 09:00 - 18:00"
   }
 }

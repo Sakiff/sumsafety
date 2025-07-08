@@ -32,7 +32,7 @@ export default function BlogCard({ post }) {
         <div className="p-6">
           <div className="flex items-center gap-3 text-sm text-gray-500 mb-3">
             <span className="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-full">
-              {post.category}
+              {post.category[lang]}
             </span>
             <span className="flex items-center">
               <FiClock className="mr-1" size={14} />
