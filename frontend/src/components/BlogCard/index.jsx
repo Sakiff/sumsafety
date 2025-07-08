@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiClock } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
 export default function BlogCard({ post }) {
+  const { i18n } = useTranslation();
+  const lang = i18n.language || "az";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -16,7 +20,7 @@ export default function BlogCard({ post }) {
         <div className="relative overflow-hidden h-56">
           <motion.img
             src={post.image}
-            alt={post.title}
+            alt={post.title[lang]}
             className="w-full h-full object-cover"
             initial={{ scale: 1 }}
             whileHover={{ scale: 1.05 }}
@@ -32,16 +36,17 @@ export default function BlogCard({ post }) {
             </span>
             <span className="flex items-center">
               <FiClock className="mr-1" size={14} />
-              {post.date}
+              {post.date[lang]}
             </span>
           </div>
 
           <h2 className="text-xl font-bold text-gray-900 mb-3 leading-snug group-hover:text-indigo-600 transition-colors">
-            {post.title}
+            {post.title[lang]}
           </h2>
 
           <p className="text-gray-600 line-clamp-2 mb-4">
-            {post.content || "Məqalənin qısa təsviri burada yer alır..."}
+            {post.content[lang]?.slice(0, 120) ||
+              "Məqalənin qısa təsviri burada yer alır..."}
           </p>
         </div>
       </Link>
