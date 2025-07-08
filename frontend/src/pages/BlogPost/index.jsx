@@ -1,15 +1,18 @@
 import { useParams, Link } from "react-router-dom";
 import { blogPosts } from "../../data/blogPosts.js";
 import { motion } from "framer-motion";
-import { FiArrowLeft, FiClock, FiShare2, FiBookmark } from "react-icons/fi";
+import { FiArrowLeft, FiClock } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
 export default function BlogPost() {
   const { id } = useParams();
+  const { i18n } = useTranslation();
+  const lang = i18n.language || "az";
+
   const post = blogPosts.find((p) => p.id === parseInt(id));
+  if (!post) return <div className="p-8 text-center">Post tapılmadı.</div>;
 
   const otherPosts = blogPosts.filter((p) => p.id !== post.id).slice(0, 4);
-
-  if (!post) return <div className="p-8 text-center">Post tapılmadı.</div>;
 
   // Animasiya variantları
   const containerVariants = {
@@ -49,7 +52,9 @@ export default function BlogPost() {
               className="flex items-center text-gray-700 hover:text-[#FFBA00] transition-colors"
             >
               <FiArrowLeft className="mr-2" />
-              Geri
+              {lang === "az" && "Geri"}
+              {lang === "en" && "Back"}
+              {lang === "ru" && "Назад"}
             </Link>
           </div>
         </div>
@@ -67,7 +72,7 @@ export default function BlogPost() {
             animate={{ scale: 1 }}
             transition={{ duration: 0.5 }}
             src={post.image}
-            alt={post.title}
+            alt={post.title[lang]}
             className="w-full h-96 object-cover"
           />
 
@@ -78,23 +83,27 @@ export default function BlogPost() {
               </span>
               <div className="flex items-center text-gray-500 text-sm">
                 <FiClock className="mr-1" />
-                <span>{post.date}</span>
+                <span>{post.date[lang]}</span>
               </div>
-              <span className="text-sm text-gray-500">5 dəq. oxu</span>
+              <span className="text-sm text-gray-500">
+                {lang === "az" && "5 dəq. oxu"}
+                {lang === "en" && "5 min read"}
+                {lang === "ru" && "5 мин чтения"}
+              </span>
             </div>
 
             <motion.h1
               variants={itemVariants}
               className="text-4xl font-bold text-gray-900 mb-6 leading-tight"
             >
-              {post.title}
+              {post.title[lang]}
             </motion.h1>
 
             <motion.div
               variants={itemVariants}
               className="prose prose-lg max-w-none text-gray-700"
             >
-              {post.content.split("\n").map((paragraph, i) => (
+              {post.content[lang].split("\n").map((paragraph, i) => (
                 <p key={i} className="mb-6 last:mb-0">
                   {paragraph}
                 </p>
@@ -110,7 +119,9 @@ export default function BlogPost() {
         >
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <h3 className="text-xl font-bold text-gray-900 mb-6 pb-2 border-b border-gray-100">
-              Digər yazılar
+              {lang === "az" && "Digər yazılar"}
+              {lang === "en" && "Other posts"}
+              {lang === "ru" && "Другие статьи"}
             </h3>
             <div className="space-y-4">
               {otherPosts.map((p) => (
@@ -119,7 +130,7 @@ export default function BlogPost() {
                     <div className="overflow-hidden rounded-lg mb-2">
                       <img
                         src={p.image}
-                        alt={p.title}
+                        alt={p.title[lang]}
                         className="w-full h-32 object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
@@ -128,9 +139,11 @@ export default function BlogPost() {
                         {p.category}
                       </span>
                       <h4 className="text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
-                        {p.title}
+                        {p.title[lang]}
                       </h4>
-                      <p className="text-xs text-gray-500 mt-1">{p.date}</p>
+                      <p className="text-xs text-gray-500 mt-1">
+                        {p.date[lang]}
+                      </p>
                     </div>
                   </Link>
                 </motion.div>

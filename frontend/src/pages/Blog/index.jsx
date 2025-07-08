@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiFilter, FiArrowRight } from "react-icons/fi";
+import { FiFilter } from "react-icons/fi";
 import { blogPosts } from "../../data/blogPosts";
 import BlogCard from "../../components/BlogCard/index";
+import { useTranslation } from "react-i18next";
 
 const categories = ["Hamısı", "Media", "Moda", "Ümumi"];
 
@@ -31,7 +32,10 @@ const item = {
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState("Hamısı");
   const [isHovered, setIsHovered] = useState(null);
+  const { i18n } = useTranslation();
+  const lang = i18n.language || "az";
 
+  // Filtrləmə funksiyası: category eyni olmalı və category "Hamısı" seçilibsə, hamısını göstərir
   const filteredPosts =
     selectedCategory === "Hamısı"
       ? blogPosts
@@ -51,7 +55,9 @@ export default function Blog() {
             variants={item}
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
           >
-            Bloq Yazıları
+            {lang === "az" && "Bloq Yazıları"}
+            {lang === "en" && "Blog Posts"}
+            {lang === "ru" && "Блог Статьи"}
             <span className="block w-20 h-1 bg-[#FFBA00] mt-4"></span>
           </motion.h1>
 
@@ -61,7 +67,9 @@ export default function Blog() {
           >
             <span className="flex items-center text-gray-500">
               <FiFilter className="mr-2" />
-              Kategoriya:
+              {lang === "az" && "Kategoriya:"}
+              {lang === "en" && "Category:"}
+              {lang === "ru" && "Категория:"}
             </span>
             {categories.map((cat) => (
               <motion.button
@@ -102,7 +110,7 @@ export default function Blog() {
                 onMouseEnter={() => setIsHovered(post.id)}
                 onMouseLeave={() => setIsHovered(null)}
               >
-                <BlogCard post={post} />
+                <BlogCard post={post} lang={lang} />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -116,7 +124,9 @@ export default function Blog() {
             className="text-center py-16"
           >
             <h3 className="text-xl text-gray-500">
-              Bu kateqoriyada yazı tapılmadı
+              {lang === "az" && "Bu kateqoriyada yazı tapılmadı"}
+              {lang === "en" && "No posts found in this category"}
+              {lang === "ru" && "Посты в этой категории не найдены"}
             </h3>
           </motion.div>
         )}

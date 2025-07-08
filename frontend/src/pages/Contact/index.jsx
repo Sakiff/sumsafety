@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { FiMail, FiPhone, FiMapPin, FiSend } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
 const Contact = () => {
+  const { t } = useTranslation();
+
   return (
     <section
       className="py-20 px-4 sm:px-8 lg:px-16 bg-gradient-to-b from-gray-50 to-white"
@@ -17,11 +20,11 @@ const Contact = () => {
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-yellow-600">
-              Əlaqə
+              {t("contact.title")}
             </span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Bizimlə əlaqə saxlayın, sizə kömək etməkdən şad olarıq!
+            {t("contact.subtitle")}
           </p>
         </motion.div>
 
@@ -35,22 +38,21 @@ const Contact = () => {
           >
             <div className="p-8">
               <h3 className="text-2xl font-semibold text-gray-800 mb-6">
-                Bizə mesaj göndərin
+                {t("contact.sendMessage")}
               </h3>
-
               <form className="space-y-6">
                 <div>
                   <label
                     htmlFor="name"
                     className="block text-sm font-medium text-gray-700 mb-1"
                   >
-                    Ad Soyad
+                    {t("contact.fullName")}
                   </label>
                   <input
                     type="text"
                     id="name"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
-                    placeholder="Adınızı daxil edin"
+                    placeholder={t("contact.enterName")}
                   />
                 </div>
 
@@ -59,13 +61,13 @@ const Contact = () => {
                     htmlFor="email"
                     className="block text-sm font-medium text-gray-700 mb-1"
                   >
-                    Email ünvanı
+                    {t("contact.email")}
                   </label>
                   <input
                     type="email"
                     id="email"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
-                    placeholder="Emailinizi daxil edin"
+                    placeholder={t("contact.enterEmail")}
                   />
                 </div>
 
@@ -74,13 +76,13 @@ const Contact = () => {
                     htmlFor="message"
                     className="block text-sm font-medium text-gray-700 mb-1"
                   >
-                    Mesajınız
+                    {t("contact.message")}
                   </label>
                   <textarea
                     id="message"
                     rows="4"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
-                    placeholder="Mesajınızı yazın"
+                    placeholder={t("contact.enterMessage")}
                   ></textarea>
                 </div>
 
@@ -92,7 +94,7 @@ const Contact = () => {
                   onClick={(e) => e.preventDefault()}
                 >
                   <FiSend />
-                  Mesajı göndər
+                  {t("contact.send")}
                 </motion.button>
               </form>
             </div>
@@ -108,7 +110,7 @@ const Contact = () => {
             >
               <div className="h-64 w-full">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3077.3044062130334!2d49.857083576056155!3d40.41438067144002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40308701bf351377%3A0x587b829572132ab6!2sFixSafety%20MMC!5e1!3m2!1saz!2saz!4v1751642708171!5m2!1saz!2saz"
+                  src="https://www.google.com/maps/embed?pb=..."
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -120,10 +122,12 @@ const Contact = () => {
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-semibold text-gray-800 mb-4">
-                  Ünvanımız
+                  {t("contact.addressTitle")}
                 </h3>
-                <p className="text-gray-600 mb-2">Bakı şəhəri, Nəsimi rayonu</p>
-                <p className="text-gray-600">SumSafety MMC Group</p>
+                <p className="text-gray-600 mb-2">
+                  {t("contact.addressLine1")}
+                </p>
+                <p className="text-gray-600">{t("contact.addressLine2")}</p>
               </div>
             </motion.div>
 
@@ -139,7 +143,9 @@ const Contact = () => {
                   <FiMail className="text-yellow-600 text-xl" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-gray-800 mb-1">Email</h4>
+                  <h4 className="font-medium text-gray-800 mb-1">
+                    {t("contact.emailLabel")}
+                  </h4>
                   <a
                     href="mailto:contact@sumsafety.com"
                     className="text-yellow-600 hover:underline"
@@ -154,7 +160,9 @@ const Contact = () => {
                   <FiPhone className="text-yellow-600 text-xl" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-gray-800 mb-1">Telefon</h4>
+                  <h4 className="font-medium text-gray-800 mb-1">
+                    {t("contact.phoneLabel")}
+                  </h4>
                   <a
                     href="tel:+994556516947"
                     className="text-yellow-600 hover:underline"
@@ -170,9 +178,9 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-medium text-gray-800 mb-1">
-                    İş saatları
+                    {t("contact.workHours")}
                   </h4>
-                  <p className="text-gray-600">B.e - Ş. 09:00 - 18:00</p>
+                  <p className="text-gray-600">{t("contact.workHoursText")}</p>
                 </div>
               </div>
             </motion.div>
