@@ -15,7 +15,7 @@ i18n
       en: { translation: translationEn },
       ru: { translation: translationRu },
     },
-    lng: "az",
+    lng: localStorage.getItem("i18nextLng") || "az",
     fallbackLng: "az",
     supportedLngs: ["az", "en", "ru"],
     detection: {
