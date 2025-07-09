@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
-    origin: "https://sumtekstil.netlify.app/",
+    origin: "https://sumtekstil.netlify.app",
     credentials: true,
   })
 );
