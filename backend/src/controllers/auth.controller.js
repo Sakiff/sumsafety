@@ -36,7 +36,7 @@ export const logout = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
     secure: true,
-    sameSite: "Strict",
+    sameSite: "none",
   });
 
   res.json({ message: "Uğurla çıxış edildi" });
