@@ -22,6 +22,10 @@ app.use(cookieParser());
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
 
+app.get("/_ping", (req, res) => {
+  res.status(200).send("alive");
+});
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
