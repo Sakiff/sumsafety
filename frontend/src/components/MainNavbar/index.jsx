@@ -41,7 +41,7 @@ const MainNavbar = ({
               transition={{ duration: 0.5 }}
               className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
             >
-              SSumSafety
+              SSumTekstil
             </motion.span>
           </motion.div>
         </Link>

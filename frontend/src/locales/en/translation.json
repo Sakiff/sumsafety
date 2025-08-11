@@ -23,17 +23,27 @@
     "contact": "Contact"
   },
   "categories": {
+    "all": "All",
     "kostyumlar": "Suits",
     "eynekler": "Glasses",
     "papaqlar": "Hats",
-    "qulaqliqlar": "Ear Protectors",
+    "qulaqliqlar": "Headphones",
     "ayaqqabilar": "Shoes",
     "kurtkalar": "Jackets",
     "elcekler": "Gloves",
-    "nisanlar": "Badges and Belts",
+    "nisanlar": "Belts & Accessories",
     "koynekler": "Shirts",
-    "muhafize": "Protective and Medical Clothing",
-    "jiletler": "Vests and Chef Clothes"
+    "muhafize": "Protective & Medical Wear",
+    "jiletler": "Vests & Chef Wear"
+  },
+  "products": {
+    "selectCategory": "Select category",
+    "categoriesTitle": "Categories",
+    "searchResults": "Results for “{{query}}”",
+    "allProducts": "All Products",
+    "error": "An error occurred",
+    "notFound": "No products found",
+    "noProductsInCategory": "No products available in the selected category"
   },
   "menu": {
     "home": "Home",
@@ -242,5 +252,10 @@
     "phoneLabel": "Phone",
     "workHours": "Working Hours",
     "workHoursText": "Mon - Sat 09:00 - 18:00"
+  },
+  "productDetails": {
+    "back": "Back",
+    "errorOccurred": "An error occurred",
+    "relatedProducts": "Related Products"
   }
 }

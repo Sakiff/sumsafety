@@ -4,26 +4,28 @@ import useFetch from "../../hooks/useFetch";
 import { motion } from "framer-motion";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { useSearchParams } from "react-router-dom";
-
-const categories = [
-  { label: "Hamısı", value: "all" },
-  { label: "Kostyumlar", value: "kostyumlar" },
-  { label: "Eynəklər", value: "eynekler" },
-  { label: "Papaqlar", value: "papaqlar" },
-  { label: "Qulaqlıqlar", value: "qulaqliqlar" },
-  { label: "Ayaqqabılar", value: "ayaqqabilar" },
-  { label: "Kurtkalar", value: "kurtkalar" },
-  { label: "Əlcəklər", value: "elcekler" },
-  { label: "Nişanlar və kəmərlər", value: "nisanlar" },
-  { label: "Köynəklər", value: "koynekler" },
-  { label: "Mühafizə və tibb geyimləri", value: "muhafize" },
-  { label: "Jiletlər və aşbaz geyimləri", value: "jiletler" },
-];
+import { useTranslation } from "react-i18next";
 
 const ProductPage = () => {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("cat") || "all";
   const searchQuery = searchParams.get("search");
+
+  const categories = [
+    { label: t("categories.all"), value: "all" },
+    { label: t("categories.kostyumlar"), value: "kostyumlar" },
+    { label: t("categories.eynekler"), value: "eynekler" },
+    { label: t("categories.papaqlar"), value: "papaqlar" },
+    { label: t("categories.qulaqliqlar"), value: "qulaqliqlar" },
+    { label: t("categories.ayaqqabilar"), value: "ayaqqabilar" },
+    { label: t("categories.kurtkalar"), value: "kurtkalar" },
+    { label: t("categories.elcekler"), value: "elcekler" },
+    { label: t("categories.nisanlar"), value: "nisanlar" },
+    { label: t("categories.koynekler"), value: "koynekler" },
+    { label: t("categories.muhafize"), value: "muhafize" },
+    { label: t("categories.jiletler"), value: "jiletler" },
+  ];
 
   const [selectedValue, setSelectedValue] = useState(initialCategory);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -39,7 +41,8 @@ const ProductPage = () => {
   }, []);
 
   const selectedLabel =
-    categories.find((cat) => cat.value === selectedValue)?.label || "Hamısı";
+    categories.find((cat) => cat.value === selectedValue)?.label ||
+    t("categories.all");
 
   const url = searchQuery
     ? `/products/search?query=${encodeURIComponent(searchQuery)}`
@@ -69,7 +72,7 @@ const ProductPage = () => {
       >
         <div className="w-full">
           <p className="text-sm font-semibold mb-2 text-gray-700 pl-1">
-            Kateqoriya seçin
+            {t("products.selectCategory")}
           </p>
           <div className="relative">
             <select
@@ -119,7 +122,7 @@ const ProductPage = () => {
           <div className="hidden lg:block w-64 flex-shrink-0">
             <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-white/20">
               <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-yellow-500 to-yellow-600 bg-clip-text text-transparent">
-                Kateqoriyalar
+                {t("products.categoriesTitle")}
               </h2>
               <ul className="space-y-2">
                 {categories.map((cat) => (
@@ -155,9 +158,9 @@ const ProductPage = () => {
             >
               <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
                 {searchQuery
-                  ? `“${searchQuery}” üçün nəticələr`
-                  : selectedLabel === "Hamısı"
-                  ? "Bütün məhsullar"
+                  ? t("products.searchResults", { query: searchQuery })
+                  : selectedLabel === t("categories.all")
+                  ? t("products.allProducts")
                   : selectedLabel}
               </h2>
               <div className="w-20 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full"></div>
@@ -168,7 +171,7 @@ const ProductPage = () => {
             ) : error ? (
               <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
                 <p className="text-red-700 font-medium">
-                  Xəta baş verdi: {error.message}
+                  {t("products.error")}: {error.message}
                 </p>
               </div>
             ) : products?.length === 0 ? (
@@ -190,10 +193,10 @@ const ProductPage = () => {
                   </svg>
                 </div>
                 <h3 className="text-xl font-medium text-gray-700 mb-2">
-                  Məhsul tapılmadı
+                  {t("products.notFound")}
                 </h3>
                 <p className="text-gray-500">
-                  Seçdiyiniz kateqoriyada məhsul mövcud deyil
+                  {t("products.noProductsInCategory")}
                 </p>
               </div>
             ) : (

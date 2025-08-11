@@ -23,17 +23,27 @@
     "contact": "Контакты"
   },
   "categories": {
+    "all": "Все",
     "kostyumlar": "Костюмы",
     "eynekler": "Очки",
-    "papaqlar": "Шляпы",
-    "qulaqliqlar": "Защита ушей",
+    "papaqlar": "Головные уборы",
+    "qulaqliqlar": "Наушники",
     "ayaqqabilar": "Обувь",
     "kurtkalar": "Куртки",
     "elcekler": "Перчатки",
-    "nisanlar": "Знаки и ремни",
+    "nisanlar": "Ремни и аксессуары",
     "koynekler": "Рубашки",
     "muhafize": "Защитная и медицинская одежда",
-    "jiletler": "Жилеты и одежда для поваров"
+    "jiletler": "Жилеты и поварская одежда"
+  },
+  "products": {
+    "selectCategory": "Выберите категорию",
+    "categoriesTitle": "Категории",
+    "searchResults": "Результаты для «{{query}}»",
+    "allProducts": "Все товары",
+    "error": "Произошла ошибка",
+    "notFound": "Товары не найдены",
+    "noProductsInCategory": "В выбранной категории нет товаров"
   },
   "menu": {
     "home": "Главная",
@@ -240,5 +250,10 @@
     "phoneLabel": "Телефон",
     "workHours": "Рабочие часы",
     "workHoursText": "Пн - Сб 09:00 - 18:00"
+  },
+  "productDetails": {
+    "back": "Назад",
+    "errorOccurred": "Произошла ошибка",
+    "relatedProducts": "Похожие товары"
   }
 }

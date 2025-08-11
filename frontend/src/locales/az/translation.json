@@ -23,6 +23,7 @@
     "contact": "Əlaqə"
   },
   "categories": {
+    "all": "Hamısı",
     "kostyumlar": "Kostyumlar",
     "eynekler": "Eynəklər",
     "papaqlar": "Papaqlar",
@@ -35,6 +36,16 @@
     "muhafize": "Mühafizə və tibb geyimləri",
     "jiletler": "Jiletlər və aşbaz geyimləri"
   },
+  "products": {
+    "selectCategory": "Kateqoriya seçin",
+    "categoriesTitle": "Kateqoriyalar",
+    "searchResults": "“{{query}}” üçün nəticələr",
+    "allProducts": "Bütün məhsullar",
+    "error": "Xəta baş verdi",
+    "notFound": "Məhsul tapılmadı",
+    "noProductsInCategory": "Seçdiyiniz kateqoriyada məhsul mövcud deyil"
+  },
+
   "menu": {
     "home": "Əsas Səhifə",
     "about": "Haqqımızda",
@@ -240,5 +251,10 @@
     "phoneLabel": "Telefon",
     "workHours": "İş saatları",
     "workHoursText": "B.e - Ş. 09:00 - 18:00"
+  },
+  "productDetails": {
+    "back": "Geri",
+    "errorOccurred": "Xəta baş verdi",
+    "relatedProducts": "Oxşar məhsullar"
   }
 }

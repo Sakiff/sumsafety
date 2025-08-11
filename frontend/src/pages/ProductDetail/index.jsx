@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import useFetch from "../../hooks/useFetch";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import { motion, AnimatePresence } from "framer-motion";
-
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const ProductDetail = () => {
+  const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
+
   const { data: product, loading, error } = useFetch(`/products/${id}`);
-  const { data: products, error: productsError } = useFetch(
+  const { data: products } = useFetch(
     product?.category ? `/products/category/${product.category}` : null
   );
 
@@ -25,18 +27,14 @@ const ProductDetail = () => {
     dots: true,
     infinite: false,
     speed: 500,
-    slidesToShow: products ? Math.min(products.length, 5) : 1, // maksimum 5, amma məhsul sayına görə azaldılır
+    slidesToShow: products ? Math.min(products.length, 5) : 1,
     slidesToScroll: 1,
-    centerMode: false, // default false, ortalamır
     responsive: [
       {
         breakpoint: 1024,
         settings: { slidesToShow: products ? Math.min(products.length, 2) : 1 },
       },
-      {
-        breakpoint: 640,
-        settings: { slidesToShow: 1 },
-      },
+      { breakpoint: 640, settings: { slidesToShow: 1 } },
     ],
   };
 
@@ -66,21 +64,12 @@ const ProductDetail = () => {
     setCoords({ x, y });
   };
 
-  const handleMouseLeave = () => {
-    setCoords({ x: 0, y: 0 });
-    setIsHovered(false);
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
-
   if (loading) return <LoadingSpinner />;
-  if (error) return <p>Xəta baş verdi</p>;
+  if (error) return <p>{t("errorOccurred")}</p>;
 
   return (
     <div className="p-6 lg:p-16">
-      {/* Geri düyməsi */}
+      {/* Back button */}
       <button
         onClick={() => navigate(-1)}
         className="mb-6 inline-flex items-center gap-2 text-lg font-medium text-gray-700 hover:text-black transition cursor-pointer"
@@ -99,17 +88,20 @@ const ProductDetail = () => {
             d="M15.75 19.5L8.25 12l7.5-7.5"
           />
         </svg>
-        Geri
+        {t("productDetails.back")}
       </button>
 
       <div className="flex flex-col lg:flex-row gap-8 items-center">
-        {/* Şəkil bölməsi */}
+        {/* Image */}
         <div className="w-full lg:w-1/2">
           <div
             className="relative h-[400px] lg:h-[500px] border border-gray-200 rounded-md overflow-hidden"
             onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            onMouseEnter={handleMouseEnter}
+            onMouseLeave={() => {
+              setCoords({ x: 0, y: 0 });
+              setIsHovered(false);
+            }}
+            onMouseEnter={() => setIsHovered(true)}
           >
             <AnimatePresence mode="wait">
               {productImage && (
@@ -132,13 +124,13 @@ const ProductDetail = () => {
             </AnimatePresence>
           </div>
 
-          {/* Kiçik şəkillər */}
+          {/* Small images */}
           <div className="flex gap-3 mt-4 flex-wrap relative z-10 pl-2">
             {product.imageUrls.map((url, index) => (
               <img
                 key={index}
                 src={url}
-                alt={`${product.title} - ${index + 1} şəkil`}
+                alt={`${product.title} - ${index + 1}`}
                 className={`w-24 h-24 border ${
                   productImage === url ? "border-blue-500" : "border-gray-400"
                 } rounded-sm object-cover cursor-pointer`}
@@ -148,7 +140,7 @@ const ProductDetail = () => {
           </div>
         </div>
 
-        {/* Məhsul məlumatı */}
+        {/* Product info */}
         <motion.div
           className="w-full lg:w-1/2 flex flex-col gap-4"
           initial={{ opacity: 0, y: 40 }}
@@ -161,11 +153,13 @@ const ProductDetail = () => {
       </div>
 
       {/* Separator */}
-      <div className="w-[calc(100vw-50px)] bg-gray-300 h-[1px] flex justify-self-center my-16"></div>
+      <div className="w-[calc(100vw-50px)] bg-gray-300 h-[1px] my-16"></div>
 
-      {/* Əlaqəli məhsullar */}
+      {/* Related products */}
       <div>
-        <h1 className="font-bold text-4xl mb-6">Oxşar məhsullar</h1>
+        <h1 className="font-bold text-4xl mb-6">
+          {t("productDetails.relatedProducts")}
+        </h1>
         <Slider {...sliderSettings}>
           {products
             ?.filter((p) => p._id !== product._id)
@@ -173,7 +167,6 @@ const ProductDetail = () => {
               <div
                 key={item._id}
                 className="p-2 cursor-pointer"
-                // optional: onClick ilə məhsul səhifəsinə keçid
                 onClick={() => navigate(`/mehsullar/${item._id}`)}
               >
                 <div className="bg-white border border-gray-200 rounded-md p-2 hover:shadow-md transition">
