@@ -6,10 +6,26 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const partners = [
-  { id: 1, src: "/partners/partner1.png", alt: "Partner 1" },
-  { id: 2, src: "/partners/partner2.png", alt: "Partner 2" },
-  { id: 3, src: "/partners/partner3.png", alt: "Partner 3" },
-  { id: 4, src: "/partners/partner4.png", alt: "Partner 4" },
+  {
+    id: 1,
+    src: "/public/assets/images/partners/partner1.png",
+    alt: "Partner 1",
+  },
+  {
+    id: 2,
+    src: "/public/assets/images/partners/partner2.png",
+    alt: "Partner 2",
+  },
+  {
+    id: 3,
+    src: "/public/assets/images/partners/partner3.png",
+    alt: "Partner 3",
+  },
+  {
+    id: 4,
+    src: "/public/assets/images/partners/partner4.svg",
+    alt: "Partner 4",
+  },
 ];
 
 const Partners = () => {
@@ -59,7 +75,7 @@ const Partners = () => {
               <img
                 src={partner.src}
                 alt={partner.alt}
-                className="max-h-16 object-contain grayscale hover:grayscale-0 transition duration-300"
+                className="max-h-16 object-contain transition duration-300"
               />
             </div>
           ))}
