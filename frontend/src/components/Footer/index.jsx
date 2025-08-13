@@ -164,10 +164,10 @@ const Footer = () => {
               <li className="flex items-start">
                 <FiMail className="mt-1 mr-3 text-gray-400 flex-shrink-0" />
                 <a
-                  href="mailto:info@blogadi.com"
+                  href="mailto:ssum.group@gmail.com"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
-                  info@blogadi.com
+                  ssum.group@gmail.com
                 </a>
               </li>
               <li className="flex items-start">
