@@ -2,9 +2,61 @@ import { motion } from "framer-motion";
 import { FiMail, FiPhone, FiMapPin, FiSend } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
+import emailjs from "@emailjs/browser";
+import ReCAPTCHA from "react-google-recaptcha";
+import { toast } from "react-hot-toast";
+import { useState } from "react";
 
 const Contact = () => {
   const { t } = useTranslation();
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [recaptchaToken, setRecaptchaToken] = useState(null);
+  const [hasSubmittedOnce, setHasSubmittedOnce] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (hasSubmittedOnce && !recaptchaToken) {
+      toast.error("Zəhmət olmasa 'robot deyiləm' seçimindən keçin.");
+      return;
+    }
+
+    setLoading(true);
+
+    emailjs
+      .send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID, // Service ID
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID, // Template ID
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY // Public Key
+      )
+      .then(() => {
+        toast.success("Mesaj uğurla göndərildi!");
+        setFormData({ name: "", email: "", message: "" });
+        setRecaptchaToken(null);
+        setHasSubmittedOnce(true);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Xəta baş verdi:", error);
+        toast.error("Mesaj göndərilmədi. Zəhmət olmasa yenidən cəhd edin.");
+        setLoading(false);
+      });
+  };
 
   return (
     <>
@@ -51,7 +103,7 @@ const Contact = () => {
                 <h3 className="text-2xl font-semibold text-gray-800 mb-6">
                   {t("contact.sendMessage")}
                 </h3>
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div>
                     <label
                       htmlFor="name"
@@ -62,8 +114,13 @@ const Contact = () => {
                     <input
                       type="text"
                       id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
                       placeholder={t("contact.enterName")}
+                      required
+                      disabled={loading}
                     />
                   </div>
 
@@ -77,8 +134,13 @@ const Contact = () => {
                     <input
                       type="email"
                       id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
                       placeholder={t("contact.enterEmail")}
+                      required
+                      disabled={loading}
                     />
                   </div>
 
@@ -91,18 +153,31 @@ const Contact = () => {
                     </label>
                     <textarea
                       id="message"
+                      name="message"
                       rows="4"
+                      value={formData.message}
+                      onChange={handleChange}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
                       placeholder={t("contact.enterMessage")}
+                      required
+                      disabled={loading}
                     ></textarea>
                   </div>
+
+                  {hasSubmittedOnce && (
+                    <ReCAPTCHA
+                      sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                      onChange={(token) => setRecaptchaToken(token)}
+                      theme="light"
+                    />
+                  )}
 
                   <motion.button
                     type="submit"
                     className="w-full flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={(e) => e.preventDefault()}
+                    disabled={loading}
                   >
                     <FiSend />
                     {t("contact.send")}
@@ -111,6 +186,7 @@ const Contact = () => {
               </div>
             </motion.div>
 
+            {/* Ünvan və digər hissələr eyni qalır */}
             <div className="space-y-8">
               <motion.div
                 className="bg-white rounded-xl shadow-lg overflow-hidden"
@@ -123,7 +199,7 @@ const Contact = () => {
                   <iframe
                     src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d693.4674107562527!2d49.85961379745069!3d40.41437701568884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1saz!2saz!4v1755081814589!5m2!1saz!2saz"
                     loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
+                    referrerPolicy="no-referrer-when-downgrade"
                     className="w-full h-full"
                   ></iframe>
                 </div>
@@ -154,10 +230,10 @@ const Contact = () => {
                       {t("contact.emailLabel")}
                     </h4>
                     <a
-                      href="mailto:ssum.group@gmail.com"
+                      href="mailto:info@sumtekstil.com"
                       className="text-yellow-600 hover:underline"
                     >
-                      ssum.group@gmail.com
+                      info@sumtekstil.com
                     </a>
                   </div>
                 </div>

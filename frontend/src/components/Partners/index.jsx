@@ -8,22 +8,22 @@ import "slick-carousel/slick/slick-theme.css";
 const partners = [
   {
     id: 1,
-    src: "/public/assets/images/partners/partner1.png",
+    src: "/assets/images/partners/partner1.png",
     alt: "Partner 1",
   },
   {
     id: 2,
-    src: "/public/assets/images/partners/partner2.png",
+    src: "/assets/images/partners/partner2.png",
     alt: "Partner 2",
   },
   {
     id: 3,
-    src: "/public/assets/images/partners/partner3.png",
+    src: "/assets/images/partners/partner3.png",
     alt: "Partner 3",
   },
   {
     id: 4,
-    src: "/public/assets/images/partners/partner4.svg",
+    src: "/assets/images/partners/partner4.svg",
     alt: "Partner 4",
   },
 ];
