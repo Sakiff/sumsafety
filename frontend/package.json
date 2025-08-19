@@ -17,14 +17,8 @@
     "framer-motion": "^12.19.1",
     "i18next": "^25.3.1",
     "i18next-browser-languagedetector": "^8.2.0",
-<<<<<<< HEAD
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-google-recaptcha": "^3.1.0",
-=======
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
->>>>>>> 135275571d57f2d284d3b13814c6af7e854c823e
     "react-helmet-async": "^2.0.5",
     "react-hot-toast": "^2.6.0",
     "react-i18next": "^15.6.0",
