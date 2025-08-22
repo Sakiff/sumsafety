@@ -64,7 +64,7 @@ const Footer = () => {
                   transition={{ duration: 0.5 }}
                   className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
                 >
-                  SSumTekstil
+                  SumTekstil
                 </motion.span>
                 <span className="text-sm tracking-wide uppercase hidden sm:block">
                   Uniform
@@ -164,10 +164,10 @@ const Footer = () => {
               <li className="flex items-start">
                 <FiMail className="mt-1 mr-3 text-gray-400 flex-shrink-0" />
                 <a
-                  href="mailto:ssum.group@gmail.com"
+                  href="mailto:info@sumtekstil.az"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
-                  ssum.group@gmail.com
+                  info@sumtekstil.az
                 </a>
               </li>
               <li className="flex items-start">
