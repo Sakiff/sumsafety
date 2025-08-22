@@ -186,7 +186,6 @@ const Contact = () => {
               </div>
             </motion.div>
 
-            {/* Ünvan və digər hissələr eyni qalır */}
             <div className="space-y-8">
               <motion.div
                 className="bg-white rounded-xl shadow-lg overflow-hidden"
