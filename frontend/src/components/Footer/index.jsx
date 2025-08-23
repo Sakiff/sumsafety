@@ -64,7 +64,7 @@ const Footer = () => {
                   transition={{ duration: 0.5 }}
                   className="bg-amber-400 px-3 py-1.5 font-bold text-black text-xl rounded-md"
                 >
-                  SSumTekstil
+                  SumTekstil
                 </motion.span>
                 <span className="text-sm tracking-wide uppercase hidden sm:block">
                   Uniform
