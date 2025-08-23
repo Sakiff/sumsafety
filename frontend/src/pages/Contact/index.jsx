@@ -42,7 +42,9 @@ const Contact = () => {
           from_email: formData.email,
           message: formData.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY // Public Key
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY, // publicKey obyekt içində
+        }
       )
       .then(() => {
         toast.success("Mesaj uğurla göndərildi!");
