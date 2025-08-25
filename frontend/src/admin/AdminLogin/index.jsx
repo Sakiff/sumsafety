@@ -5,10 +5,7 @@ import axiosInstance from "../../api/axios";
 import { motion, AnimatePresence } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import { FiEye, FiEyeOff, FiLock, FiUser } from "react-icons/fi";
-import {
-  showSuccessToast,
-  showErrorToast,
-} from "../../utils/toastNotifications";
+import { showErrorToast } from "../../utils/toastNotifications";
 import styles from "./AdminLogin.module.css";
 
 const AdminLogin = () => {
@@ -44,7 +41,6 @@ const AdminLogin = () => {
 
     try {
       await axiosInstance.post("/auth/login", { username, password });
-      showSuccessToast();
       setTimeout(() => navigate("/admin"), 1500);
     } catch (err) {
       const errorMessage =
