@@ -53,6 +53,14 @@
     "blog": "Блог",
     "contact": "Контакты"
   },
+  "mobileMenu": {
+    "home": "Главная",
+    "about": "О нас",
+    "catalog": "Каталог",
+    "blog": "Блог",
+    "contact": "Контакты",
+    "whatsapp": "Связаться через WhatsApp"
+  },
   "search": {
     "placeholder": "Поиск товаров...",
     "viewMore": "Показать больше результатов",

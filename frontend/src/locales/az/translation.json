@@ -54,6 +54,14 @@
     "blog": "Blog",
     "contact": "Əlaqə"
   },
+  "mobileMenu": {
+    "home": "Əsas səhifə",
+    "about": "Haqqımızda",
+    "catalog": "Kataloq",
+    "blog": "Blog",
+    "contact": "Əlaqə",
+    "whatsapp": "WhatsApp ilə əlaqə"
+  },
   "search": {
     "placeholder": "Məhsul axtarın...",
     "viewMore": "Daha çox nəticəyə bax",

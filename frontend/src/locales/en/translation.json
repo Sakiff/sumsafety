@@ -53,6 +53,14 @@
     "blog": "Blog",
     "contact": "Contact"
   },
+  "mobileMenu": {
+    "home": "Home",
+    "about": "About Us",
+    "catalog": "Catalog",
+    "blog": "Blog",
+    "contact": "Contact",
+    "whatsapp": "Contact via WhatsApp"
+  },
   "search": {
     "placeholder": "Search products...",
     "viewMore": "View more results",
