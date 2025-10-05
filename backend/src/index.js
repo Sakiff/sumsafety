@@ -13,7 +13,9 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
-    origin: "https://sumtekstil.az",
+    origin: process.env.DEVELOPMENT
+      ? "http://localhost:5173"
+      : "https://sumtekstil.az",
     credentials: true,
   })
 );
