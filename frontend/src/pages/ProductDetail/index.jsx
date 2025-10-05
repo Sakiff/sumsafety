@@ -165,7 +165,7 @@ const ProductDetail = () => {
         </div>
 
         {/* Separator */}
-        <div className="w-[calc(100vw-50px)] bg-gray-300 h-[1px] my-16"></div>
+        <div className="w-full bg-gray-300 h-[1px] my-16"></div>
 
         {/* Related products */}
         <div>
