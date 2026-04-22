@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./Hero.module.css";
-import { FaArrowRight } from "react-icons/fa6";
+import { FaArrowRight, FaTools, FaPaintBrush, FaCode } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -11,7 +11,6 @@ const tiles = Array.from({ length: GRID_SIZE * GRID_SIZE });
 const backgroundImages = [
   "/assets/images/hero.jpg",
   "/assets/images/hero_2.jpg",
-  // Add more images if needed
 ];
 
 const Hero = () => {
@@ -22,16 +21,42 @@ const Hero = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex(
-        (prevIndex) => (prevIndex + 1) % backgroundImages.length
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length,
       );
     }, 4000);
 
     return () => clearInterval(interval);
   }, []);
 
+  // Marquee üçün məzmun
+  const announcementText =
+    "Veb saytımız yenilənir • Yeni dizayn • Daha sürətli təcrübə • Qısa müddətdə hazır olacaq";
+
   return (
-    <div className={`relative px-16 ${styles.bg}`}>
-      {/* Background images with sliding animation */}
+    <div className={`relative px-4 md:px-16 ${styles.bg}`}>
+      {/* 🔥 YENİ PEŞƏKAR TOP BANNER */}
+      <div className={styles.proBanner}>
+        <div className={styles.marqueeContainer}>
+          <div className={styles.marqueeTrack}>
+            {/* Animasiyanın sonsuz və kəsintisiz görünməsi üçün məzmunu iki dəfə təkrar edirik */}
+            {[...Array(2)].map((_, i) => (
+              <div key={i} className={styles.marqueeItem}>
+                <FaTools className={styles.icon} />
+                <span>{announcementText}</span>
+                <span className={styles.dot}></span>
+                <FaPaintBrush className={styles.icon} />
+                <span>{announcementText}</span>
+                <span className={styles.dot}></span>
+                <FaCode className={styles.icon} />
+                <span>{announcementText}</span>
+                <span className={styles.dot}></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Background images */}
       {backgroundImages.map((image, index) => (
         <motion.div
           key={image}
@@ -47,8 +72,8 @@ const Hero = () => {
               currentImageIndex === index
                 ? 0
                 : index < currentImageIndex
-                ? -100
-                : 100,
+                  ? -100
+                  : 100,
           }}
           transition={{
             duration: 1,
@@ -57,7 +82,7 @@ const Hero = () => {
         />
       ))}
 
-      {/* Grid animation overlay */}
+      {/* Grid overlay */}
       <div className="absolute inset-0 z-0 grid grid-cols-4 grid-rows-4 pointer-events-none">
         {tiles.map((_, i) => (
           <motion.div
@@ -81,7 +106,7 @@ const Hero = () => {
         <motion.p
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+          transition={{ duration: 1, delay: 0.2 }}
           className="text-sm sm:text-lg md:text-xl font-bold leading-relaxed"
         >
           {t("hero.subtitle")}
@@ -90,7 +115,7 @@ const Hero = () => {
         <motion.strong
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.6, ease: "easeInOut" }}
+          transition={{ duration: 1.2, delay: 0.6 }}
           className="text-5xl sm:text-7xl md:text-8xl font-bold uppercase"
         >
           {t("hero.title")}
@@ -107,12 +132,9 @@ const Hero = () => {
           <motion.span
             variants={{
               initial: { y: "100%" },
-              hover: {
-                y: "0%",
-                transition: { duration: 0.4, ease: "easeOut" },
-              },
+              hover: { y: "0%", transition: { duration: 0.4 } },
             }}
-            className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
+            className="absolute inset-0 flex items-center justify-center"
           >
             {t("hero.button")} <FaArrowRight className="ml-2" />
           </motion.span>
@@ -120,12 +142,9 @@ const Hero = () => {
           <motion.span
             variants={{
               initial: { y: "200%" },
-              hover: {
-                y: "100%",
-                transition: { duration: 0.4, ease: "easeOut" },
-              },
+              hover: { y: "100%", transition: { duration: 0.4 } },
             }}
-            className="absolute inset-0 w-full h-full flex items-center justify-center bg-amber-300 text-black pointer-events-none"
+            className="absolute inset-0 flex items-center justify-center bg-amber-300 text-black"
           >
             {t("hero.button")} <FaArrowRight className="ml-2" />
           </motion.span>
