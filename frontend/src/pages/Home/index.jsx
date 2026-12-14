@@ -1,6 +1,8 @@
 import { FiArrowDownRight, FiCheckCircle, FiPackage, FiShield, FiTruck } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import EquipmentFinder from "../../storefront/EquipmentFinder";
+import CollectionHero from "../../storefront/CollectionHero";
 import { blogPosts } from "../../data/blogPosts";
 import useFetch from "../../hooks/useFetch";
 import { Action, ArticleCard, ContactStrip, Meta, ProductCard, Reveal, SectionHeading } from "../../storefront/ui";
@@ -23,18 +25,14 @@ export default function Home() {
   return (
     <>
       <Meta description={t("redesign.intro")} />
-      <section className="sf-home-hero">
-        <img className="sf-cover" src="/assets/images/hero-1580.webp" srcSet="/assets/images/hero-840.webp 840w, /assets/images/hero-1580.webp 1580w" sizes="100vw" alt="" fetchPriority="high" />
-        <Reveal className="sf-wrap sf-home-hero__body">
-          <span className="sf-hero-mark"><FiShield aria-hidden="true" /> SumTekstil &amp; Safety</span>
-          <h1>{t("redesign.heroFirst")}<br /><em>{t("redesign.heroSecond")}</em></h1>
-          <p>{t("redesign.intro")}</p>
-          <div className="sf-actions">
-            <Action to="/mehsullar">{t("redesign.viewCatalog")}</Action>
-            <Action secondary to="/elaqe">{t("redesign.quote")}</Action>
-          </div>
-        </Reveal>
-      </section>
+      <CollectionHero />
+      <nav className="sf-category-bar" aria-label={t("products.categoriesTitle")}>
+        <div className="sf-wrap">
+          {["kurtkalar", "ayaqqabilar", "elcekler", "eynekler", "qulaqliqlar", "koynekler"].map((category) => (
+            <Link key={category} to={"/mehsullar?cat=" + category}>{t("categories." + category)}<FiArrowDownRight aria-hidden="true" /></Link>
+          ))}
+        </div>
+      </nav>
       <section className="sf-wrap sf-section">
         <Reveal><SectionHeading title={t("redesign.collections")}><Action secondary to="/mehsullar">{t("products.allProducts")}</Action></SectionHeading></Reveal>
         <div className="sf-collections">
@@ -58,14 +56,7 @@ export default function Home() {
           </div>
         </section>
       )}
-      <section className="sf-wrap sf-section sf-editorial">
-        <img src="/assets/images/blogUmumi2.jpg" alt="" loading="lazy" />
-        <Reveal>
-          <h2>{t("about.whoWeAreTitle")}</h2>
-          <p>{t("about.whoWeAreDesc")}</p>
-          <Action secondary to="/haqqimizda">{t("navbar.about")}</Action>
-        </Reveal>
-      </section>
+      <EquipmentFinder />
       <section className="sf-feature-band">
         <div className="sf-wrap sf-section">
           <SectionHeading title={t("advantages.title")} />

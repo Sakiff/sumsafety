@@ -267,6 +267,11 @@
     "relatedProducts": "Related Products"
   },
   "redesign": {
+    "findEquipment": "Find your protective equipment",
+    "findEquipmentHint": "Select a marker on the photo to explore its product category.",
+    "equipmentPhoto": "A helmet, ear defenders, goggles and gloves",
+    "pauseGallery": "Pause gallery",
+    "playGallery": "Play gallery",
     "navigation": "Navigation",
     "language": "Language",
     "skip": "Skip to content",

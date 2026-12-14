@@ -266,6 +266,11 @@
     "relatedProducts": "Oxşar məhsullar"
   },
   "redesign": {
+    "findEquipment": "Mühafizə vasitənizi seçin",
+    "findEquipmentHint": "Şəkildəki işarəyə toxunun və uyğun məhsul kateqoriyasına keçin.",
+    "equipmentPhoto": "Dəbilqə, qoruyucu qulaqlıq, eynək və əlcək",
+    "pauseGallery": "Qalereyanı dayandır",
+    "playGallery": "Qalereyanı oynat",
     "navigation": "Naviqasiya",
     "language": "Dil",
     "skip": "Məzmuna keç",

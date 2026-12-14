@@ -1,6 +1,7 @@
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiMenu, FiPhone, FiSearch, FiShield, FiX } from "react-icons/fi";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import useFetch from "../hooks/useFetch";
 import { categories, contact } from "../storefront/catalog";
@@ -113,12 +114,16 @@ function Footer() {
 }
 
 export default function Root() {
+  const { pathname } = useLocation();
+  const { scrollYProgress } = useScroll();
+  const reduced = useReducedMotion();
   const { t } = useTranslation();
   return (
     <div className="sf-site">
       <a className="sf-skip" href="#site-content">{t("redesign.skip")}</a>
       <Header />
-      <main id="site-content" tabIndex={-1}><Outlet /></main>
+      {!reduced && <motion.div aria-hidden="true" className="sf-read-progress" style={{ scaleX: scrollYProgress }} />}
+      <main key={pathname} id="site-content" tabIndex={-1}><Outlet /></main>
       <Footer />
     </div>
   );
