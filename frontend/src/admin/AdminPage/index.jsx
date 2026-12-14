@@ -1,30 +1,17 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FiSmile } from "react-icons/fi";
+import { FiArrowUpRight, FiPackage, FiSettings } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
-const AdminPage = () => {
+export default function AdminPage() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="p-8"
-    >
-      <div className="bg-white rounded-3xl shadow-md border border-gray-100 p-10 max-w-4xl mx-auto text-center">
-        <div className="flex flex-col items-center justify-center">
-          <FiSmile className="text-blue-500 text-6xl mb-4" />
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">
-            Admin panelə xoş gəlmisiniz!
-          </h1>
-          <p className="text-gray-600 max-w-xl">
-            Sol tərəfdəki menyudan idarəetmə funksiyalarına keçid edə
-            bilərsiniz. Burada siz məhsulları əlavə edə, silə, düzəlişlər edə və
-            sistemə nəzarət edə bilərsiniz.
-          </p>
-        </div>
+    <>
+      <header className="sum-admin__heading">
+        <h1>Admin paneli</h1>
+        <p>Məhsul kataloqunu və hesab parametrlərini idarə edin.</p>
+      </header>
+      <div className="sum-admin__cards">
+        <Link to="/admin/mehsullar"><FiPackage aria-hidden="true" /><h2>Məhsullar</h2><p>Kataloqdakı modellərə və şəkillərə baxın.</p><FiArrowUpRight aria-hidden="true" /></Link>
+        <Link to="/admin/sifreni-deyismek"><FiSettings aria-hidden="true" /><h2>Hesab parametrləri</h2><p>Admin hesabının parolunu dəyişin.</p><FiArrowUpRight aria-hidden="true" /></Link>
       </div>
-    </motion.div>
+    </>
   );
-};
-
-export default AdminPage;
+}

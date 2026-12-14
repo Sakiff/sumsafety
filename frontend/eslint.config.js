@@ -5,6 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
   { ignores: ["dist"] },
+  { files: ["eslint.config.js"], languageOptions: { globals: globals.node } },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
@@ -25,9 +26,7 @@ export default [
       ...reactHooks.configs.recommended.rules,
       "no-unused-vars": [
         "error",
-        { varsIgnorePattern: "^[A-Z_]" },
-        "warn",
-        { varsIgnorePattern: "^motion$" },
+        { varsIgnorePattern: "^(?:[A-Z_]|motion$)" },
       ],
       "react-refresh/only-export-components": [
         "warn",
