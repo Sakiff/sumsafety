@@ -54,7 +54,7 @@ const AdminProducts = () => {
     try {
       const res = await axiosInstance.get("/products");
       setProducts(res.data);
-    } catch (err) {
+    } catch {
       toast.error("Məhsullar alınmadı");
     } finally {
       setIsLoading(false);
@@ -163,8 +163,8 @@ const AdminProducts = () => {
       <Toaster position="top-right" />
 
       {/* Header */}
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold text-gray-800">Məhsul İdarəetmə</h1>
+      <div className="sum-admin__heading">
+        <h1>Məhsullar</h1>
       </div>
 
       {/* Add Product Form */}

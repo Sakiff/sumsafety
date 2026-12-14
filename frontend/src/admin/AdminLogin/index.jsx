@@ -1,11 +1,12 @@
 // src/admin/AdminLogin/index.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../../api/axios";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import { FiEye, FiEyeOff, FiLock, FiUser } from "react-icons/fi";
 import { showErrorToast } from "../../utils/toastNotifications";
+import "../admin.css";
 import styles from "./AdminLogin.module.css";
 
 const AdminLogin = () => {
@@ -16,6 +17,7 @@ const AdminLogin = () => {
   const [usernameError, setUsernameError] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
   const navigate = useNavigate();
+  const reduced = useReducedMotion();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -60,7 +62,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-800 flex items-center justify-center px-4">
+    <div className="sum-admin-login">
       {/* Toast bildirişləri üçün container */}
       <Toaster
         position="top-center"
@@ -73,23 +75,11 @@ const AdminLogin = () => {
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={reduced ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, type: "spring" }}
         className="bg-white shadow-2xl rounded-xl w-full max-w-md p-8 space-y-6 relative overflow-hidden"
       >
-        {/* Dekorativ elementlər */}
-        <motion.div
-          className="absolute -top-20 -right-20 w-40 h-40 bg-yellow-400 rounded-full opacity-10"
-          animate={{ scale: [1, 1.1, 1] }}
-          transition={{ duration: 8, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-500 rounded-full opacity-10"
-          animate={{ scale: [1, 0.9, 1] }}
-          transition={{ duration: 7, repeat: Infinity, delay: 1 }}
-        />
-
         <div className="relative z-10">
           {/* Başlıq */}
           <motion.div

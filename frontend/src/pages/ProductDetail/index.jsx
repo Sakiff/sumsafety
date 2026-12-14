@@ -1,203 +1,64 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiImage, FiMessageCircle } from "react-icons/fi";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import useFetch from "../../hooks/useFetch";
-import LoadingSpinner from "../../components/LoadingSpinner";
-import { motion, AnimatePresence } from "framer-motion";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { Helmet } from "react-helmet-async";
+import { contact } from "../../storefront/catalog";
+import { Action, Meta, ProductCard, SectionHeading, State } from "../../storefront/ui";
 
-const ProductDetail = () => {
+function Gallery({ images, title }) {
   const { t } = useTranslation();
-  const { id } = useParams();
-  const navigate = useNavigate();
-
-  const { data: product, loading, error } = useFetch(`/products/${id}`);
-  const { data: products } = useFetch(
-    product?.category ? `/products/category/${product.category}` : null
+  const [index, setIndex] = useState(0);
+  const current = images[index];
+  return (
+    <div className="sf-gallery">
+      <div className="sf-gallery__hero">
+        {current ? <img key={current} src={current} alt={title} fetchPriority="high" /> : <FiImage aria-hidden="true" />}
+        {images.length > 1 && <div className="sf-gallery__controls">
+          <button type="button" className="sf-icon-button" aria-label={t("redesign.previousPhoto")} onClick={() => setIndex((index + images.length - 1) % images.length)}><FiArrowLeft /></button>
+          <button type="button" className="sf-icon-button" aria-label={t("redesign.nextPhoto")} onClick={() => setIndex((index + 1) % images.length)}><FiArrowRight /></button>
+        </div>}
+      </div>
+      {images.length > 1 && <div className="sf-gallery__thumbs">{images.map((image, position) => (
+        <button type="button" key={`${image}-${position}`} aria-pressed={position === index} aria-label={t("redesign.photo", { number: position + 1 })} onClick={() => setIndex(position)}><img src={image} alt="" loading="lazy" /></button>
+      ))}</div>}
+    </div>
   );
+}
 
-  const [productImage, setProductImage] = useState("");
-  const [imageKey, setImageKey] = useState(0);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+export default function ProductDetail() {
+  const { id } = useParams();
+  const { t } = useTranslation();
+  const { data: product, loading, error } = useFetch(`/products/${encodeURIComponent(id)}`);
+  const { data: group } = useFetch(product?.category ? `/products/category/${encodeURIComponent(product.category)}` : null);
 
-  const sliderSettings = {
-    dots: true,
-    infinite: false,
-    speed: 500,
-    slidesToShow: products ? Math.min(products.length, 5) : 1,
-    slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: { slidesToShow: products ? Math.min(products.length, 2) : 1 },
-      },
-      { breakpoint: 640, settings: { slidesToShow: 1 } },
-    ],
-  };
+  if (loading) return <div className="sf-wrap sf-section"><State busy>{t("redesign.loading")}</State></div>;
+  if (error || !product) return <div className="sf-wrap sf-section"><State error>{t(error?.response?.status === 404 ? "products.notFound" : "products.error")}</State><Action to="/mehsullar">{t("redesign.viewCatalog")}</Action></div>;
 
-  useEffect(() => {
-    if (product?.imageUrls?.[0]) {
-      setProductImage(product.imageUrls[0]);
-      setImageKey((prev) => prev + 1);
-    }
-  }, [product]);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [product]);
-
-  const handleImageClick = (url) => {
-    if (url !== productImage) {
-      setProductImage(url);
-      setImageKey((prev) => prev + 1);
-    }
-  };
-
-  const handleMouseMove = (e) => {
-    const { left, top, width, height } =
-      e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - left) / width - 0.5) * 150;
-    const y = ((e.clientY - top) / height - 0.5) * 150;
-    setCoords({ x, y });
-  };
-
-  if (loading) return <LoadingSpinner />;
-  if (error) return <p>{t("errorOccurred")}</p>;
+  const related = Array.isArray(group) ? group.filter((item) => item._id !== product._id).slice(0, 4) : [];
+  const quote = new URLSearchParams({ product: product.title });
+  const message = t("redesign.quoteMessage", { product: product.title });
 
   return (
-    <>
-      <Helmet>
-        <title>SumTekstil | Məhsul Detalları</title>
-        <meta
-          name="description"
-          content="SumTekstilin ana səhifəsi — məhsullar, blog yazıları və əlaqə məlumatları."
-        />
-        <meta name="keywords" content="react, helmet, seo, meta" />
-      </Helmet>
-      <div className="p-6 lg:p-16">
-        {/* Back button */}
-        <button
-          onClick={() => navigate(-1)}
-          className="mb-6 inline-flex items-center gap-2 text-lg font-medium text-gray-700 hover:text-black transition cursor-pointer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            className="w-5 h-5"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15.75 19.5L8.25 12l7.5-7.5"
-            />
-          </svg>
-          {t("productDetails.back")}
-        </button>
-
-        <div className="flex flex-col lg:flex-row gap-8 items-center">
-          {/* Image */}
-          <div className="w-full lg:w-1/2">
-            <div
-              className="relative h-[400px] lg:h-[500px] border border-gray-200 rounded-md overflow-hidden"
-              onMouseMove={handleMouseMove}
-              onMouseLeave={() => {
-                setCoords({ x: 0, y: 0 });
-                setIsHovered(false);
-              }}
-              onMouseEnter={() => setIsHovered(true)}
-            >
-              <AnimatePresence mode="wait">
-                {productImage && (
-                  <motion.img
-                    key={imageKey}
-                    src={productImage}
-                    alt={product.title}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{
-                      opacity: 1,
-                      scale: isHovered ? 1.5 : 1,
-                      x: isHovered ? coords.x : 0,
-                      y: isHovered ? coords.y : 0,
-                    }}
-                    exit={{ opacity: 0, scale: 1.05 }}
-                    transition={{ duration: 0.3 }}
-                    className="absolute inset-0 w-full h-full object-contain p-4 pointer-events-none"
-                  />
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Small images */}
-            <div className="flex gap-3 mt-4 flex-wrap relative z-10 pl-2">
-              {product.imageUrls.map((url, index) => (
-                <img
-                  key={index}
-                  src={url}
-                  alt={`${product.title} - ${index + 1}`}
-                  className={`w-24 h-24 border ${
-                    productImage === url ? "border-blue-500" : "border-gray-400"
-                  } rounded-sm object-cover cursor-pointer`}
-                  onClick={() => handleImageClick(url)}
-                />
-              ))}
-            </div>
+    <div className="sf-wrap sf-section sf-detail">
+      <Meta title={product.title} description={product.description} />
+      <Link className="sf-back" to={product.category ? `/mehsullar?cat=${encodeURIComponent(product.category)}` : "/mehsullar"}><FiArrowLeft aria-hidden="true" />{t("navbar.catalog")}</Link>
+      <section className="sf-detail__grid">
+        <Gallery key={product._id} images={product.imageUrls || []} title={product.title} />
+        <div className="sf-detail__copy">
+          <p className="sf-kicker">{t(`categories.${product.category}`, { defaultValue: product.category || "" })}</p>
+          <h1>{product.title}</h1>
+          {product.description && <p className="sf-detail__description">{product.description}</p>}
+          <div className="sf-actions">
+            <Action to={`/elaqe?${quote}`}>{t("redesign.quote")}</Action>
+            <a className="sf-button sf-button--quiet" href={`${contact.whatsapp}?text=${encodeURIComponent(message)}`}>WhatsApp <FiMessageCircle aria-hidden="true" /></a>
           </div>
-
-          {/* Product info */}
-          <motion.div
-            className="w-full lg:w-1/2 flex flex-col gap-4"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-          >
-            <p className="text-3xl lg:text-5xl font-semibold">
-              {product.title}
-            </p>
-            <p className="text-gray-600">{product.description}</p>
-          </motion.div>
         </div>
-
-        {/* Separator */}
-        <div className="w-full bg-gray-300 h-[1px] my-16"></div>
-
-        {/* Related products */}
-        <div>
-          <h1 className="font-bold text-4xl mb-6">
-            {t("productDetails.relatedProducts")}
-          </h1>
-          <Slider {...sliderSettings}>
-            {products
-              ?.filter((p) => p._id !== product._id)
-              .map((item) => (
-                <div
-                  key={item._id}
-                  className="p-2 cursor-pointer"
-                  onClick={() => navigate(`/mehsullar/${item._id}`)}
-                >
-                  <div className="bg-white border border-gray-200 rounded-md p-2 hover:shadow-md transition">
-                    <img
-                      src={item.imageUrls[0]}
-                      alt={item.title}
-                      className="w-full h-40 object-contain rounded-md mb-2"
-                    />
-                    <p className="text-center font-semibold text-sm">
-                      {item.title}
-                    </p>
-                  </div>
-                </div>
-              ))}
-          </Slider>
-        </div>
-      </div>
-    </>
+      </section>
+      {related.length > 0 && <section className="sf-section sf-related">
+        <SectionHeading title={t("productDetails.relatedProducts")} />
+        <div className="sf-product-grid sf-product-grid--home">{related.map((item) => <ProductCard product={item} key={item._id} />)}</div>
+      </section>}
+    </div>
   );
-};
-
-export default ProductDetail;
+}

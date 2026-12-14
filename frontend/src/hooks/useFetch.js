@@ -1,30 +1,23 @@
 import { useEffect, useState } from "react";
 import axiosInstance from "../api/axios";
 
-const useFetch = (url) => {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(!!url);
-  const [error, setError] = useState(null);
+export default function useFetch(url) {
+  const [result, setResult] = useState(null);
 
   useEffect(() => {
     if (!url) return;
-
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const res = await axiosInstance.get(url);
-        setData(res.data);
-      } catch (err) {
-        setError(err);
-      } finally {
-        setLoading(false);
+    const controller = new AbortController();
+    axiosInstance.get(url, { signal: controller.signal }).then(
+      ({ data }) => {
+        if (!controller.signal.aborted) setResult({ url, data, error: null });
+      },
+      (error) => {
+        if (!controller.signal.aborted) setResult({ url, data: null, error });
       }
-    };
-
-    fetchData();
+    );
+    return () => controller.abort();
   }, [url]);
 
-  return { data, loading, error };
-};
-
-export default useFetch;
+  if (!url || result?.url !== url) return { data: null, error: null, loading: Boolean(url) };
+  return { data: result.data, error: result.error, loading: false };
+}

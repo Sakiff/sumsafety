@@ -11,6 +11,7 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const About = lazy(() => import("./pages/About"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 const Contact = lazy(() => import("./pages/Contact"));
 
 // Admin Pages
@@ -34,6 +35,7 @@ const App = () => {
           <Route path="blog/:id" element={<BlogPost />} />
           <Route path="haqqimizda" element={<About />} />
           <Route path="elaqe" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
 
         {/* Admin Routes */}
