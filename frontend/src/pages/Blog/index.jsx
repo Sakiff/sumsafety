@@ -13,7 +13,7 @@ export default function Blog() {
   return (
     <>
       <Meta title={t("navbar.blog")} description={t("redesign.blogDescription")} />
-      <PageHero title={t("redesign.articles")} description={t("redesign.blogDescription")} image="/assets/images/blogUmumi1.jpg" />
+      <PageHero title={t("redesign.articles")} description={t("redesign.blogDescription")} image="/assets/collection/st-50.webp" />
       <section className="sf-wrap sf-section">
         <div className="sf-tabs" aria-label={t("products.categoriesTitle")}>
           <button type="button" aria-pressed={!category} onClick={() => setCategory("")}>{t("categories.all")}</button>

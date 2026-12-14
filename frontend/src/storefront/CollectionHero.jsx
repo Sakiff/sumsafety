@@ -6,9 +6,9 @@ import { useTranslation } from "react-i18next";
 import { Action } from "./ui";
 
 const slides = [
-  { collection: "workwear", photo: "hero-1580.webp", thumbnail: "hero-840.webp" },
-  { collection: "footwear", photo: "catalogue-work-boot.webp" },
-  { collection: "protection", photo: "hero_2-1320.webp" },
+  { collection: "godekce", photo: "st-49.webp", detail: "st-19.webp" },
+  { collection: "ayaqqabi", photo: "st-04.webp", detail: "st-32.webp" },
+  { collection: "jilet", photo: "st-23.webp", detail: "st-26.webp" },
 ];
 
 export default function CollectionHero() {
@@ -50,7 +50,7 @@ export default function CollectionHero() {
             <AnimatePresence initial={false}>
               <motion.img
                 key={slide.photo}
-                src={`/assets/images/${slide.photo}`}
+                src={`/assets/collection/${slide.photo}`}
                 alt=""
                 className={`sf-campaign__image sf-campaign__image--${slide.collection}`}
                 initial={reduced ? false : { opacity: 0, scale: 1.045 }}
@@ -59,16 +59,19 @@ export default function CollectionHero() {
                 transition={{ duration: reduced ? 0 : 0.65 }}
               />
             </AnimatePresence>
-            <Link className="sf-campaign__caption" to={`/mehsullar?collection=${slide.collection}`} onFocus={() => setPaused(true)}>
-              {t(`redesign.${slide.collection}`)}<FiArrowUpRight aria-hidden="true" />
+            <div className="st-campaign-inset" key={slide.detail} aria-hidden="true">
+              <img src={"/assets/collection/" + slide.detail} alt="" />
+            </div>
+            <Link className="sf-campaign__caption" to={`/mehsullar?group=${slide.collection}`} onFocus={() => setPaused(true)}>
+              {t("categories." + slide.collection)}<FiArrowUpRight aria-hidden="true" />
             </Link>
           </div>
           <div className="sf-campaign__controls" role="group" aria-label={t("redesign.collections")}>
             {slides.map((item, index) => (
               <button key={item.collection} type="button" className="sf-campaign__thumb"
-                aria-label={t(`redesign.${item.collection}`)} aria-pressed={current === index}
+                aria-label={t("categories." + item.collection)} aria-pressed={current === index}
                 onFocus={() => setPaused(true)} onClick={() => { setPaused(true); setCurrent(index); }}>
-                <img src={`/assets/images/${item.thumbnail || item.photo}`} alt="" />
+                <img src={`/assets/collection/${item.thumbnail || item.photo}`} alt="" />
               </button>
             ))}
             {!reduced && <button className="sf-campaign__play" type="button"

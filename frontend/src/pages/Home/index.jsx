@@ -1,3 +1,4 @@
+import Lookbook, { OutfitPair } from "../../storefront/Lookbook";
 import { FiArrowDownRight, FiCheckCircle, FiPackage, FiShield, FiTruck } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -7,10 +8,12 @@ import { blogPosts } from "../../data/blogPosts";
 import useFetch from "../../hooks/useFetch";
 import { Action, ArticleCard, ContactStrip, Meta, ProductCard, Reveal, SectionHeading } from "../../storefront/ui";
 
+import { catalogPath, departments } from "../../storefront/taxonomy";
+
 const collections = [
-  ["workwear", "blogModa2.jpg"],
-  ["footwear", "catalogue-work-boot.webp"],
-  ["protection", "hero_2-1320.webp"],
+  ["godekce", "st-20.webp"],
+  ["ayaqqabi", "st-32.webp"],
+  ["jilet", "st-25.webp"],
 ];
 const partners = ["partner1.png", "partner2.png", "partner3.png", "partner4.svg"];
 const benefits = [FiShield, FiPackage, FiTruck];
@@ -28,8 +31,8 @@ export default function Home() {
       <CollectionHero />
       <nav className="sf-category-bar" aria-label={t("products.categoriesTitle")}>
         <div className="sf-wrap">
-          {["kurtkalar", "ayaqqabilar", "elcekler", "eynekler", "qulaqliqlar", "koynekler"].map((category) => (
-            <Link key={category} to={"/mehsullar?cat=" + category}>{t("categories." + category)}<FiArrowDownRight aria-hidden="true" /></Link>
+          {departments.map(({ id: category }) => (
+            <Link key={category} to={catalogPath(category)}>{t("categories." + category)}<FiArrowDownRight aria-hidden="true" /></Link>
           ))}
         </div>
       </nav>
@@ -38,9 +41,9 @@ export default function Home() {
         <div className="sf-collections">
           {collections.map(([collection, image], index) => (
             <Reveal key={collection} delay={index * 0.06}>
-              <Link className={`sf-collection sf-collection--${collection}`} to={`/mehsullar?collection=${collection}`}>
-                <img className="sf-cover" src={`/assets/images/${image}`} alt="" loading="lazy" />
-                <div><h3>{t(`redesign.${collection}`)}</h3><FiArrowDownRight aria-hidden="true" /></div>
+              <Link className={`sf-collection sf-collection--${collection}`} to={`/mehsullar?group=${collection}`}>
+                <img className="sf-cover" src={`/assets/collection/${image}`} alt="" loading="lazy" />
+                <div><h3>{t("categories." + collection)}</h3><FiArrowDownRight aria-hidden="true" /></div>
               </Link>
             </Reveal>
           ))}
@@ -56,6 +59,7 @@ export default function Home() {
           </div>
         </section>
       )}
+      <Lookbook />
       <EquipmentFinder />
       <section className="sf-feature-band">
         <div className="sf-wrap sf-section">
@@ -72,7 +76,7 @@ export default function Home() {
       </section>
       <section className="sf-wrap sf-section">
         <SectionHeading title={t("partners.title")} />
-        <div className="sf-partners">{partners.map((file, index) => <img key={file} src={`/assets/images/partners/${file}`} alt={t("redesign.partner", { number: index + 1 })} loading="lazy" />)}</div>
+        <div className="st-marquee"><div className="st-marquee__track">{[0,1,2,3].map(copy => <div className="st-marquee__set" key={copy} aria-hidden={copy > 0 || undefined}>{partners.map((file,i) => <img key={file} src={"/assets/images/partners/" + file} alt={copy ? "" : t("redesign.partner",{number:i+1})} loading="lazy" />)}</div>)}</div></div>
       </section>
       <section className="sf-band">
         <div className="sf-wrap sf-section">
@@ -80,6 +84,7 @@ export default function Home() {
           <div className="sf-articles">{blogPosts.slice(0, 3).map((post) => <ArticleCard key={post.id} post={post} language={language} />)}</div>
         </div>
       </section>
+      <OutfitPair />
       <section className="sf-wrap sf-section sf-faq">
         <h2>{t("faq.title")}</h2>
         <div>{questions.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>

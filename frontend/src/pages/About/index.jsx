@@ -10,9 +10,9 @@ export default function About() {
   return (
     <>
       <Meta title={t("navbar.about")} description={t("about.description")} />
-      <PageHero title={t("navbar.about")} description={t("about.description")} image="/assets/images/blogUmumi2.jpg" />
+      <PageHero title={t("navbar.about")} description={t("about.description")} image="/assets/collection/st-14.webp" />
       <section className="sf-wrap sf-section sf-editorial">
-        <img src="/assets/images/blogModa3.jpg" alt="" />
+        <img src="/assets/collection/st-48.webp" alt="" />
         <Reveal>
           <h2>{t("about.whoWeAreTitle")}</h2>
           <p>{t("about.whoWeAreDesc")}</p>
@@ -30,7 +30,7 @@ export default function About() {
         </div>
       </section>
       <section className="sf-wrap sf-section sf-editorial sf-editorial--reverse">
-        <img src="/assets/images/hero_2-1320.webp" alt="" loading="lazy" />
+        <img src="/assets/collection/st-25.webp" alt="" loading="lazy" />
         <Reveal>
           <h2>{t("about.customer")}</h2>
           <p>{t("about.customerDesc")}</p>

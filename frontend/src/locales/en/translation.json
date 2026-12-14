@@ -34,7 +34,48 @@
     "nisanlar": "Belts & Accessories",
     "koynekler": "Shirts",
     "muhafize": "Protective & Medical Wear",
-    "jiletler": "Vests & Chef Wear"
+    "jiletler": "Vests & Chef Wear",
+    "uniforma": "Uniforms",
+    "uniforma/polar-yay": "Summer fleece",
+    "uniforma/polar-qis": "Winter fleece",
+    "uniforma/kombinezon-yay": "Summer coveralls",
+    "uniforma/kombinezon-qis": "Winter coveralls",
+    "uniforma/odadavamli": "Flame-resistant clothing",
+    "uniforma/polar-hudi": "Fleece hoodie",
+    "uniforma/is-koyneyi": "Work shirts",
+    "godekce": "Jackets",
+    "godekce/qis": "Winter jacket",
+    "godekce/payiz": "Autumn jacket",
+    "jilet": "Vests",
+    "jilet/yay": "Summer vest",
+    "jilet/qis": "Winter vest",
+    "jilet/siqnal": "High-visibility vest",
+    "qoruma": "Personal protection",
+    "qoruma/debilqe": "Helmet",
+    "qoruma/kasket": "Bump cap",
+    "qoruma/papaq": "Hat",
+    "qoruma/kepka": "Cap",
+    "qoruma/maska": "Mask",
+    "qoruma/respirator": "Respirator",
+    "qoruma/dielektrik": "Dielectric protection",
+    "qoruma/qulaqliq": "Ear defenders",
+    "qoruma/siper": "Face shield",
+    "qoruma/eynek": "Safety glasses",
+    "ayaqqabi": "Footwear",
+    "ayaqqabi/yay-qisa": "Low summer shoes",
+    "ayaqqabi/uzun": "Tall boots",
+    "ayaqqabi/sapoq-rezin": "Rubber boots",
+    "ayaqqabi/qaynaqci": "Welding boots",
+    "ayaqqabi/sabo-rezin": "Rubber clogs",
+    "elcek": "Gloves",
+    "elcek/fehle": "Work gloves",
+    "elcek/qaynaqci": "Welding gloves",
+    "elcek/neft": "Oil-handling gloves",
+    "aksesuar": "Safety accessories",
+    "aksesuar/tibbi-canta": "Medical bag",
+    "aksesuar/serhed-lenti": "Barrier tape",
+    "aksesuar/yol-nisanlari": "Road signs",
+    "aksesuar/fener": "Torches"
   },
   "products": {
     "selectCategory": "Select category",
@@ -174,7 +215,6 @@
       }
     ]
   },
-
   "footer": {
     "description": "Discover the latest news, trends, and insights. Knowledge grows when shared.",
     "quickLinks": {
@@ -241,7 +281,6 @@
       }
     }
   },
-
   "contact": {
     "title": "Contact",
     "subtitle": "Get in touch with us, we’d be happy to assist you!",
@@ -307,5 +346,29 @@
     "sent": "Message sent.",
     "sendError": "The message could not be sent. Please try again.",
     "emailUs": "Email us"
+  },
+  "edition": {
+    "sort": "Sort by",
+    "newest": "Newest",
+    "reset": "Clear filters",
+    "lookbook": "Explore the collection",
+    "pairTitle": "Complete your workwear set",
+    "pairText": "Explore jackets and boots side by side. Open a model to see its category.",
+    "models": {
+      "14": "Long grey jacket",
+      "19": "Orange hooded jacket",
+      "20": "Red reflective jacket",
+      "23": "Orange reflective vest",
+      "25": "Yellow and black vest",
+      "26": "Grey quilted vest",
+      "32": "Work boot with red stitching",
+      "36": "Blue-grey work sandal",
+      "44": "Rubber boot",
+      "45": "White ventilated clog",
+      "48": "Blue hooded jacket",
+      "49": "Red and black jacket",
+      "50": "Grey fleece jacket",
+      "04": "Sand-coloured tall boot"
+    }
   }
 }
