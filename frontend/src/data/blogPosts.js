@@ -83,7 +83,7 @@ export const blogPosts = [
       en: "February 9, 2024",
       ru: "9 Февраля, 2024",
     },
-    image: "/assets/images/blogUmumi1.jpg",
+    image: "/assets/collection/st-32.webp",
     title: {
       az: "İş geyimi alarkən diqqət edilməli 5 əsas amil",
       en: "5 Key Factors to Consider When Buying Workwear",
@@ -107,7 +107,7 @@ export const blogPosts = [
       en: "March 3, 2024",
       ru: "3 Марта, 2024",
     },
-    image: "/assets/images/blogUmumi2.jpg",
+    image: "/assets/collection/st-14.webp",
     title: {
       az: "İşçilərin motivasiyasına geyimin təsiri",
       en: "The Impact of Clothing on Employee Motivation",
@@ -131,7 +131,7 @@ export const blogPosts = [
       en: "April 21, 2024",
       ru: "21 Апреля, 2024",
     },
-    image: "/assets/images/blogUmumi3.jpg",
+    image: "/assets/collection/st-36.webp",
     title: {
       az: "Ekoloji baxımdan davamlı iş geyimləri",
       en: "Eco-friendly Sustainable Workwear",
@@ -155,7 +155,7 @@ export const blogPosts = [
       en: "January 15, 2024",
       ru: "15 Января, 2024",
     },
-    image: "/assets/images/blogModa1.jpg",
+    image: "/assets/collection/st-25.webp",
     title: {
       az: "İş geyimində rəng seçimi: estetika və funksiya bir arada",
       en: "Color Selection in Workwear: Combining Aesthetics and Function",
@@ -179,7 +179,7 @@ export const blogPosts = [
       en: "February 29, 2024",
       ru: "29 Февраля, 2024",
     },
-    image: "/assets/images/blogModa2.jpg",
+    image: "/assets/collection/st-19.webp",
     title: {
       az: "Qadınlar üçün xüsusi iş geyimi dizaynları",
       en: "Special Workwear Designs for Women",
@@ -203,7 +203,7 @@ export const blogPosts = [
       en: "May 8, 2024",
       ru: "8 Мая, 2024",
     },
-    image: "/assets/images/blogModa3.jpg",
+    image: "/assets/collection/st-20.webp",
     title: {
       az: "Dəbli iş geyimi: ofisdə də rahatlıq və şıklıq",
       en: "Stylish Workwear: Comfort and Elegance at the Office",

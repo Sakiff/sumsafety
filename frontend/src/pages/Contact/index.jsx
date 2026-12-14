@@ -1,3 +1,4 @@
+import LocationMap from "../../storefront/LocationMap";
 import { useState } from "react";
 import { FiArrowUpRight, FiClock, FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
 import { useSearchParams } from "react-router-dom";
@@ -75,7 +76,7 @@ export default function Contact() {
   return (
     <>
       <Meta title={t("contact.title")} description={t("contact.subtitle")} />
-      <PageHero title={t(product ? "redesign.quote" : "contact.title")} description={t("contact.subtitle")} image="/assets/images/blogImperia.jpg" />
+      <PageHero title={t(product ? "redesign.quote" : "contact.title")} description={t("contact.subtitle")} image="/assets/collection/st-49.webp" />
       <div className="sf-wrap sf-section sf-contact-grid">
         <div className="sf-contact-info">
           <h2>{t("navbar.contact")}</h2>
@@ -87,6 +88,7 @@ export default function Contact() {
         </div>
         <ContactForm key={product} product={product} />
       </div>
+      <section className="sf-wrap st-contact-location"><h2>{t("contact.addressTitle")}</h2><LocationMap /></section>
     </>
   );
 }

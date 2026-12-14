@@ -1,3 +1,4 @@
+import { departments, inDepartment } from "../../storefront/taxonomy";
 import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import axiosInstance from "../../api/axios";
@@ -12,6 +13,10 @@ import AdminDeleteModal from "../../components/AdminDeleteModal";
 
 const categories = [
   { label: "Hamısı", value: "all" },
+  ...departments.flatMap(group => [
+    { label: group.az, value: group.id },
+    ...group.subs.map(sub => ({ label: group.az + " · " + sub.az, value: group.id + "/" + sub.id })),
+  ]),
   { label: "Kostyumlar", value: "kostyumlar" },
   { label: "Eynəklər", value: "eynekler" },
   { label: "Papaqlar", value: "papaqlar" },
@@ -147,9 +152,10 @@ const AdminProducts = () => {
     }
   };
 
+  const department = departments.find(group => group.id === filterCategory);
   const filteredProducts = products.filter((p) => {
     const matchSearch = p.title.toLowerCase().includes(search.toLowerCase());
-    const matchCat = filterCategory === "all" || p.category === filterCategory;
+    const matchCat = filterCategory === "all" || p.category === filterCategory || (department && inDepartment(p, department));
     return matchSearch && matchCat;
   });
 
