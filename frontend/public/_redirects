@@ -1,1 +1,3 @@
+/catalog-api/products    https://sumsafety.onrender.com/api/products    200
+/catalog-api/products/*  https://sumsafety.onrender.com/api/products/:splat  200
 /*    /index.html   200

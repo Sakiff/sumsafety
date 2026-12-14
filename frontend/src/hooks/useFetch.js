@@ -7,7 +7,15 @@ export default function useFetch(url) {
   useEffect(() => {
     if (!url) return;
     const controller = new AbortController();
-    axiosInstance.get(url, { signal: controller.signal }).then(
+    const proxyCatalogue = import.meta.env.PROD
+      && window.location.hostname.endsWith(".netlify.app")
+      && (url === "/products" || url.startsWith("/products/"));
+    const config = { signal: controller.signal };
+    if (proxyCatalogue) {
+      config.baseURL = "/catalog-api";
+      config.withCredentials = false;
+    }
+    axiosInstance.get(url, config).then(
       ({ data }) => {
         if (!controller.signal.aborted) setResult({ url, data, error: null });
       },
