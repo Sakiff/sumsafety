@@ -1,8 +1,27 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
+import {
+  GiMonclerJacket, GiShirt, GiSleevelessJacket, GiSteeltoeBoots, GiToolbox, GiWinterGloves,
+} from "react-icons/gi";
+import { PiHardHatFill } from "react-icons/pi";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { catalogPath, departments } from "./taxonomy";
+
+const departmentIcons = {
+  uniforma: GiShirt,
+  godekce: GiMonclerJacket,
+  jilet: GiSleevelessJacket,
+  qoruma: PiHardHatFill,
+  ayaqqabi: GiSteeltoeBoots,
+  elcek: GiWinterGloves,
+  aksesuar: GiToolbox,
+};
+
+function DepartmentIcon({ id }) {
+  const Icon = departmentIcons[id];
+  return Icon && <Icon className="catalog-tree__icon" aria-hidden="true" focusable="false" />;
+}
 
 export default function CatalogMenu({ selected, selectedSub, filters, onChoose }) {
   const { i18n,t } = useTranslation();
@@ -57,7 +76,10 @@ export default function CatalogMenu({ selected, selectedSub, filters, onChoose }
       {departments.map(group => (
         <div key={group.id} className="catalog-tree__group" onPointerEnter={e => { if(e.pointerType === "mouse") setOpen(group.id); }}>
           <div className="catalog-tree__row" data-selected={selected === group.id}>
-            <Link to={catalogPath(group.id, null, filters)} onClick={choose}>{group[lang]}</Link>
+            <Link to={catalogPath(group.id, null, filters)} onClick={choose}>
+              <DepartmentIcon id={group.id} />
+              <span>{group[lang]}</span>
+            </Link>
             <button type="button" aria-label={group[lang]} aria-expanded={open === group.id} aria-controls={open === group.id ? menuId + group.id : undefined}
               ref={open === group.id ? trigger : null}
               onClick={() => setOpen(open === group.id ? "" : group.id)}><FiChevronDown /></button>
