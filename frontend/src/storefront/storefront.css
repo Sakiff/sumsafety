@@ -131,12 +131,19 @@
 .sf-back { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font-size: .9rem; font-weight: 750; }
 .sf-page-hero .sf-back { color: var(--sf-accent); }
 .sf-detail__grid, .sf-contact-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(1.2rem, 5vw, 5rem); align-items: start; }
+.sf-detail__grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
 .sf-gallery__hero { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.15; overflow: hidden; border: 1px solid var(--sf-line); border-radius: var(--sf-radius); background: var(--sf-white); font-size: 2rem; }
-.sf-gallery__hero > img { width: 100%; height: 100%; object-fit: contain; padding: clamp(.5rem, 3vw, 2rem); animation: sf-image-in .28s ease-out; }
+/* Keep each photo inside the frame even when the source has a different aspect ratio. */
+.sf-gallery[data-apparel="true"] .sf-gallery__hero { aspect-ratio: 4 / 5; }
+@media (min-width: 761px) {
+  .sf-gallery[data-apparel="true"] .sf-gallery__hero { max-height: max(28rem, 74svh); }
+}
+.sf-gallery__hero > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; padding: clamp(.35rem, 1vw, .75rem); animation: sf-image-in .28s ease-out; }
 @keyframes sf-image-in { from { opacity: .45; transform: scale(.985); } }
-.sf-gallery__controls { position: absolute; display: flex; gap: .4rem; inset: auto 12px 12px auto; }
-.sf-gallery__thumbs { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .65rem; }
-.sf-gallery__thumbs button { width: 72px; height: 65px; border-radius: 8px; border: 1px solid var(--sf-line); background: var(--sf-white); overflow: hidden; }
+.sf-gallery__navigation { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-top: .45rem; }
+.sf-gallery__controls { display: flex; flex: none; gap: .4rem; }
+.sf-gallery__thumbs { display: flex; min-width: 0; gap: .55rem; padding: .4rem; overflow-x: auto; }
+.sf-gallery__thumbs button { flex: 0 0 72px; height: 65px; border-radius: 8px; border: 1px solid var(--sf-line); background: var(--sf-white); overflow: hidden; }
 .sf-gallery__thumbs button[aria-pressed=true] { border: 2px solid #687633; }
 .sf-gallery__thumbs img { width: 100%; height: 100%; object-fit: contain; }
 .sf-detail__copy { padding-top: clamp(.3rem, 4vw, 3.5rem); }
